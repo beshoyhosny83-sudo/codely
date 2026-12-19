@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كودلي Codely: تعلّم البرمجة بالعربي وجرّب كودك أونلاين مجانًا</title>
+<meta name="description" content="اكتب HTML وCSS وJavaScript وPython وSQL في المتصفح وشوف النتيجة فورًا، مع شرح الأخطاء بالعربي ومهام ونقاط. تعلّم من الصفر.">
+<meta name="keywords" content="كودلي, Codely, تعلم البرمجة, محرر أكواد أونلاين, تشغيل كود بايثون, جافاسكريبت, SQL, HTML, شرح الأخطاء, online code editor, learn to code, run python online, javascript playground">
+<meta name="author" content="Beshoy Hosny">
+<meta name="google-site-verification" content="ybaVU0fv1vtXNrDuQfbccXZSShvRAGSJ5Tm41XRMaiY">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<meta name="theme-color" content="#0f1220">
+<link rel="canonical" href="https://code-playground-khaki.vercel.app/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1220'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='%236c8cff' font-family='monospace'%3E%7B%20%7D%3C/text%3E%3C/svg%3E">
+<link rel="alternate" hreflang="ar" href="https://code-playground-khaki.vercel.app/">
+<link rel="alternate" hreflang="x-default" href="https://code-playground-khaki.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="كودلي">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="كودلي Codely: تعلّم البرمجة بالعربي وجرّب كودك أونلاين مجانًا">
+<meta property="og:description" content="اكتب HTML وCSS وJavaScript وPython وSQL في المتصفح وشوف النتيجة فورًا، مع شرح الأخطاء بالعربي ومهام ونقاط. تعلّم من الصفر.">
+<meta property="og:url" content="https://code-playground-khaki.vercel.app/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="كودلي: تعلّم البرمجة بالعربي">
+<meta name="twitter:description" content="Run JavaScript, Python, SQL and HTML online with Arabic error explanations and a game-style learning map.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"كودلي | Codely","applicationCategory":"EducationalApplication","operatingSystem":"Any","inLanguage":["ar","en"],"url":"https://code-playground-khaki.vercel.app/","description":"Free in-browser code playground for JavaScript, Python, SQL and HTML with Arabic error explanations, missions and levels.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Beshoy Hosny"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+<style>
+:root{--bg:#0f1220;--panel:#171b2e;--line:#262b45;--txt:#e7e9f5;--mut:#8a90b3;--acc:#6c8cff;--ok:#3ddc97;--err:#ff6b6b;--warn:#ffc857}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--txt);font-family:"Segoe UI",Tahoma,system-ui,sans-serif;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap}
+h1{font-size:18px;margin:0;margin-inline-end:auto}
+h1 span{color:var(--acc)}
+.langs{display:flex;gap:6px;flex-wrap:wrap}
+.lang{background:#20253f;color:var(--txt);border:1px solid var(--line);padding:7px 12px;border-radius:8px;cursor:pointer;font-size:14px}
+.lang.on{background:var(--acc);border-color:var(--acc);color:#fff}
+#run{background:var(--ok);color:#06251a;border:0;padding:8px 18px;border-radius:8px;font-weight:700;font-size:15px;cursor:pointer}
+#run:disabled{opacity:.5}
+.tag{font-size:11px;color:var(--mut)}
+main{flex:1;display:grid;grid-template-columns:1fr 1fr;min-height:0}
+.pane{display:flex;flex-direction:column;min-height:0;min-width:0}
+.pane+.pane{border-inline-start:1px solid var(--line)}
+.bar{padding:6px 12px;font-size:12px;color:var(--mut);background:#12162a;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+.ed{flex:1;display:flex;min-height:0;direction:ltr;position:relative}
+#gut{width:44px;background:#12162a;color:var(--mut);text-align:right;padding:12px 8px 12px 0;font:14px/1.55 Consolas,Menlo,monospace;overflow:hidden;white-space:pre;user-select:none}
+#gut .bad{color:#fff;background:var(--err);display:inline-block;width:100%}
+#code{flex:1;background:var(--bg);color:var(--txt);border:0;outline:0;resize:none;padding:12px;font:14px/1.55 Consolas,Menlo,monospace;tab-size:4;white-space:pre;overflow:auto;direction:ltr;text-align:left}
+#outwrap{flex:1;display:flex;flex-direction:column;min-height:0}
+#frame{flex:1;border:0;background:#fff;display:none;min-height:80px}
+#out{flex:1;margin:0;padding:12px;font:14px/1.5 Consolas,Menlo,monospace;white-space:pre-wrap;overflow:auto;direction:ltr;text-align:left;background:var(--bg)}
+#out .e{color:var(--err)}
+#out table{border-collapse:collapse;margin:6px 0}
+#out td,#out th{border:1px solid var(--line);padding:4px 10px}
+#out th{background:#20253f}
+#expl{display:none;border-top:2px solid var(--err);background:#2a1620;padding:12px 14px;font-size:15px;line-height:1.7;max-height:42%;overflow:auto}
+#expl.good{border-color:var(--ok);background:#12281f}
+#expl b{color:var(--warn)}
+#expl code{background:#0006;padding:1px 6px;border-radius:4px;direction:ltr;unicode-bidi:embed}
+#expl .raw{color:var(--mut);font-size:12px;direction:ltr;text-align:left;margin-top:6px;white-space:pre-wrap}
+#note{padding:6px 14px;font-size:12px;color:var(--mut);background:#12162a;border-top:1px solid var(--line)}
+#stats{display:flex;gap:8px;align-items:center;font-size:14px;flex-wrap:wrap}
+.chip{background:#20253f;border:1px solid var(--line);border-radius:20px;padding:4px 10px;white-space:nowrap}
+.xpbar{width:70px;height:6px;background:#0007;border-radius:4px;overflow:hidden;display:inline-block;vertical-align:middle;margin-inline-start:6px}
+.xpbar i{display:block;height:100%;background:var(--ok)}
+.btn{background:#20253f;color:var(--txt);border:1px solid var(--line);padding:7px 12px;border-radius:8px;cursor:pointer;font-size:14px}
+.btn:hover{border-color:var(--acc)}
+#mission{display:none;background:linear-gradient(90deg,#1d2a55,#2a1d55);border-bottom:1px solid var(--line);padding:10px 14px;gap:12px;align-items:center;flex-wrap:wrap}
+#mission .m{flex:1;min-width:220px;line-height:1.6;font-size:14px}
+#mission b{color:var(--warn)}
+#check{background:var(--warn);color:#2b2100;border:0;padding:8px 16px;border-radius:8px;font-weight:700;cursor:pointer}
+#modal{display:none;position:fixed;inset:0;background:#000b;z-index:10;align-items:center;justify-content:center;padding:14px}
+#modal .box{background:var(--panel);border:1px solid var(--line);border-radius:14px;max-width:760px;width:100%;max-height:90vh;overflow:auto;padding:18px}
+#modal h2{margin:0 0 10px;font-size:18px}
+.close{float:left;background:none;border:0;color:var(--mut);font-size:22px;cursor:pointer}
+.stage{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}
+.stage.lock{opacity:.45}
+.stage h3{margin:0 0 8px;font-size:15px}
+.nodes{display:flex;gap:10px;flex-wrap:wrap}
+.node{width:92px;min-height:70px;border-radius:12px;border:2px solid var(--line);background:#20253f;color:var(--txt);cursor:pointer;padding:6px;font-size:12px;text-align:center}
+.node .n{font-size:20px;display:block}
+.node.done{border-color:var(--ok);background:#12281f}
+.node.cur{border-color:var(--warn);animation:pulse 1.4s infinite}
+.node.lock{cursor:not-allowed;opacity:.4}
+@keyframes pulse{50%{box-shadow:0 0 0 6px #ffc85744}}
+table.lg{width:100%;border-collapse:collapse;margin-top:8px}
+table.lg td,table.lg th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:center}
+table.lg tr.me{background:#1d2a55;font-weight:700}
+.badge{display:inline-block;margin:4px;padding:6px 10px;border-radius:10px;background:#20253f;border:1px solid var(--line)}
+#toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:var(--ok);color:#06251a;padding:12px 20px;border-radius:12px;font-weight:700;z-index:20;display:none;text-align:center;box-shadow:0 8px 30px #0008}
+#expl.info{border-color:var(--acc);background:#141c3a}
+#expl ol{margin:6px 0;padding-inline-start:20px}
+#expl li{margin:4px 0}
+#expl li .src{display:block;direction:ltr;text-align:left;color:var(--mut);font:12px Consolas,monospace}
+.dev{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;padding:8px 14px;background:#0d1020;border-top:1px solid var(--line);font-size:13px;color:var(--mut);direction:ltr}.dev a{color:var(--acc);text-decoration:none}.dev a:hover{text-decoration:underline}
+#burger{font-size:20px;padding:5px 12px}
+#drawer{position:fixed;top:0;left:0;bottom:0;width:260px;max-width:82vw;background:var(--panel);border-right:1px solid var(--line);z-index:15;padding:14px;display:flex;flex-direction:column;gap:10px;transform:translateX(-105%);transition:transform .2s;direction:rtl}
+#drawer.open{transform:none}
+#drawer .dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+#drawer .btn{text-align:right}
+.crown,.pm{color:var(--warn);font-size:11px;margin-inline-start:6px}
+#dback{display:none;position:fixed;inset:0;background:#0008;z-index:14}
+#drawer.open~#dback{display:block}
+.pay{background:#20253f;border:1px solid var(--warn);border-radius:10px;padding:12px;line-height:1.9}
+.pay b{color:var(--warn)}
+@media(max-width:760px){main{grid-template-columns:1fr;grid-template-rows:1fr 1fr}.pane+.pane{border-inline-start:0;border-top:1px solid var(--line)}}
+
+/* ===== luxury theme ===== */
+:root{--bg:#07080d;--panel:rgba(20,22,32,.72);--line:rgba(212,175,106,.16);--txt:#efe9dc;--mut:#8f8a7c;--acc:#d4af6a;--gold2:#f6e2b0;--ok:#4fd8a0;--err:#ff7a7a;--warn:#e9c46a}
+body{font-family:"Tajawal","Segoe UI",Tahoma,system-ui,sans-serif;background:
+ radial-gradient(900px 500px at 85% -10%,rgba(212,175,106,.13),transparent 60%),
+ radial-gradient(700px 500px at -10% 110%,rgba(79,216,160,.07),transparent 60%),#07080d}
+header{background:rgba(10,11,17,.8);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:10px 16px}
+h1{font-weight:800;font-size:19px;letter-spacing:.2px;color:var(--gold2)}
+h1 span{background:linear-gradient(135deg,#f6e2b0,#b88a3e);-webkit-background-clip:text;background-clip:text;color:transparent;font-family:"JetBrains Mono",monospace;margin-inline-end:4px}
+h1 small{letter-spacing:2px;text-transform:uppercase}
+.lang,.btn,.chip{font-family:inherit;background:rgba(255,255,255,.035);border:1px solid var(--line);color:var(--txt);transition:.18s}
+.lang{border-radius:999px;padding:7px 15px;font-size:13.5px}
+.lang:hover,.btn:hover{border-color:var(--acc);transform:translateY(-1px)}
+.lang.on{background:linear-gradient(135deg,#f6e2b0,#c79a4a);color:#1b1407;border-color:transparent;font-weight:700;box-shadow:0 4px 18px rgba(212,175,106,.28)}
+.btn{border-radius:10px}
+#run{background:linear-gradient(135deg,#6fe6b6,#2fb584);color:#04241a;border-radius:999px;padding:9px 22px;font-family:inherit;font-weight:800;box-shadow:0 6px 22px rgba(79,216,160,.28);transition:.18s}
+#run:hover{transform:translateY(-1px);box-shadow:0 8px 26px rgba(79,216,160,.4)}
+.chip{border-radius:999px;font-size:13px}
+.xpbar i{background:linear-gradient(90deg,#c79a4a,#f6e2b0)}
+main{gap:12px;padding:12px;background:transparent}
+.pane{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.pane+.pane{border-inline-start:1px solid var(--line)}
+.bar{background:rgba(255,255,255,.025);border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.4px}
+#gut{background:transparent;font-family:"JetBrains Mono",Consolas,monospace;color:#5d5a50}
+#code,#out{font-family:"JetBrains Mono",Consolas,monospace;background:transparent}
+#code{caret-color:var(--acc)}
+#out{background:transparent}
+#mission{background:linear-gradient(90deg,rgba(212,175,106,.14),rgba(79,216,160,.08));border-bottom:1px solid var(--line)}
+#mission b{color:var(--gold2)}
+#check{background:linear-gradient(135deg,#f6e2b0,#c79a4a);border-radius:999px;color:#1b1407;font-family:inherit}
+#expl{background:rgba(60,20,28,.55);backdrop-filter:blur(8px)}
+#expl.good{background:rgba(14,50,38,.6)}#expl.info{background:rgba(30,28,18,.7);border-color:var(--acc)}
+#note{background:transparent;border-top:1px solid var(--line)}
+.dev{background:rgba(10,11,17,.9)}
+#modal{backdrop-filter:blur(8px)}
+#modal .box{background:rgba(18,20,30,.95);border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+#modal h2{color:var(--gold2)}
+.stage{background:rgba(255,255,255,.02);border-radius:14px}
+.node{background:rgba(255,255,255,.04);border-radius:14px;font-family:inherit}
+.node.cur{border-color:var(--acc)}
+#drawer{background:rgba(12,13,20,.94);backdrop-filter:blur(18px);border-right:1px solid var(--line);box-shadow:20px 0 60px rgba(0,0,0,.5)}
+#drawer .dh b{color:var(--gold2);font-size:17px;letter-spacing:.5px}
+#drawer .btn{padding:12px 14px;border-radius:12px;font-size:15px}
+.pay{background:linear-gradient(160deg,rgba(212,175,106,.12),rgba(255,255,255,.02));border-radius:14px}
+#burger{border-radius:12px}
+.crown{filter:drop-shadow(0 0 4px rgba(233,196,106,.6))}
+/* auth */
+#mbox.authbox{padding:0;max-width:820px;overflow:hidden}
+#mbox.authbox>.close{position:absolute;top:10px;left:14px;z-index:3}
+.auth{display:grid;grid-template-columns:1fr 1.1fr;min-height:480px;position:relative}
+.auth .aside{padding:34px 28px;display:flex;flex-direction:column;justify-content:space-between;background:
+ radial-gradient(400px 300px at 20% 10%,rgba(246,226,176,.28),transparent 60%),
+ linear-gradient(160deg,#2a2112,#0c0b10 70%);border-inline-end:1px solid var(--line);position:relative;overflow:hidden}
+.auth .aside:before{content:"";position:absolute;inset:-40% -30% auto auto;width:340px;height:340px;border:1px solid rgba(212,175,106,.25);border-radius:50%;box-shadow:0 0 0 40px rgba(212,175,106,.04),0 0 0 90px rgba(212,175,106,.025)}
+.crest{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;font:700 26px "JetBrains Mono",monospace;color:#1b1407;background:linear-gradient(135deg,#f6e2b0,#b88a3e);box-shadow:0 10px 30px rgba(212,175,106,.35);position:relative}
+.auth .aside h3{font-size:26px;margin:18px 0 6px;color:var(--gold2);font-weight:800;position:relative}
+.auth .aside p{color:#b9b3a3;line-height:1.8;font-size:14px;margin:0;position:relative}
+.auth .aside ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:9px;font-size:13.5px;color:#d9d2c0;position:relative}
+.auth .aside li:before{content:"◆";color:var(--acc);margin-inline-end:8px;font-size:10px}
+.af{padding:34px 30px;display:flex;flex-direction:column;gap:16px;justify-content:center}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:4px}
+.tabs button{border:0;background:none;color:var(--mut);font:700 14px "Tajawal",sans-serif;padding:9px;border-radius:999px;cursor:pointer;transition:.2s}
+.tabs button.on{background:linear-gradient(135deg,#f6e2b0,#c79a4a);color:#1b1407}
+.fl{position:relative}
+.fl input{width:100%;padding:20px 14px 8px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;color:var(--txt);font:500 15px "Tajawal",sans-serif;outline:0;direction:ltr;text-align:left;transition:.2s}
+.fl input:focus{border-color:var(--acc);box-shadow:0 0 0 4px rgba(212,175,106,.12);background:rgba(255,255,255,.06)}
+.fl label{position:absolute;right:14px;top:15px;color:var(--mut);font-size:14px;pointer-events:none;transition:.18s}
+.fl input:focus+label,.fl input:not(:placeholder-shown)+label{top:6px;font-size:11px;color:var(--acc)}
+.fl .eye{position:absolute;left:12px;top:14px;background:none;border:0;color:var(--mut);cursor:pointer;font-size:16px}
+.goBtn{margin-top:4px;border:0;border-radius:14px;padding:14px;font:800 16px "Tajawal",sans-serif;color:#1b1407;cursor:pointer;background:linear-gradient(135deg,#f6e2b0,#c79a4a 60%,#a97c2f);background-size:200% 100%;box-shadow:0 10px 28px rgba(212,175,106,.3);transition:.3s}
+.goBtn:hover{background-position:100% 0;transform:translateY(-1px)}
+.am{min-height:20px;font-size:13px;color:var(--warn);margin:0}
+.af .fine{font-size:12px;color:var(--mut);text-align:center;margin:0}
+@media(max-width:700px){.auth{grid-template-columns:1fr}.auth .aside{display:none}.af{padding:44px 22px 26px}}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.plan{font-family:inherit;color:var(--txt);background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;display:flex;flex-direction:column;gap:4px;align-items:center}
+.plan.on{border-color:var(--acc);background:linear-gradient(160deg,rgba(212,175,106,.2),rgba(255,255,255,.02));box-shadow:0 0 0 3px rgba(212,175,106,.12)}
+.plan .pr{font-size:22px;font-weight:800;color:var(--gold2)}
+#modal .box{position:relative}
+</style>
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/pwa/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="كودلي"><meta name="apple-mobile-web-app-status-bar-style" content="black"></head>
+<body>
+<header role="banner">
+  <a href="https://portfolio-alpha-ivory-45.vercel.app" aria-label="بورتفوليو المطوّر بيشوي حسني" title="بورتفوليو بيشوي حسني" style="width:auto;height:auto;min-width:0;border-radius:0;box-shadow:none;line-height:0;display:inline-flex;align-items:center"><picture><source media="(max-width:640px)" srcset="/logo/mark-gold.svg"><img src="/logo/signature-header-gold.svg" alt="Beshoy Hosny — Full Stack Developer" style="height:32px;width:auto;display:block;max-width:100%"></picture></a>
+  <button class="btn" id="burger" aria-label="القائمة">☰</button>
+  <h1><span>{ }</span> كودلي <small style="font-size:11px;color:var(--mut);font-weight:400">Codely</small></h1>
+  <div class="langs" id="langs"></div>
+  <div id="stats"></div>
+  <button id="run">▶ شغّل (Ctrl+Enter)</button>
+</header>
+<nav id="drawer" aria-label="القائمة"><div class="dh"><b>القائمة</b><button class="close" id="dclose" style="float:none">✕</button></div>
+  <button class="btn" id="bmap">🗺 المراحل</button>
+  <button class="btn" id="bleague">🏆 الدوري</button>
+  <button class="btn" id="bexp">💡 اشرح الكود <span class="crown">👑</span></button>
+  <button class="btn" id="bsave">💾 حفظاتي <span class="pm">3 مجاني · بلا حد 👑</span></button>
+  <button class="btn" id="bstat">📊 إحصائياتي <span class="crown">👑</span></button>
+  <button class="btn" id="bauth">👤 دخول / حسابي</button>
+  <button class="btn" id="bsub">👑 الاشتراك المميز</button>
+  <p class="tag" id="dstat"></p></nav><div id="dback"></div>
+<div id="mission"></div>
+<main aria-label="المحرر والنتيجة">
+  <section class="pane" aria-label="المحرر">
+    <div class="bar"><span id="fname">main</span><span>المحرر</span></div>
+    <div class="ed"><div id="gut"></div><textarea id="code" aria-label="محرر الكود" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></div>
+  </section>
+  <section class="pane">
+    <div class="bar"><span id="status">جاهز</span><span>النتيجة</span></div>
+    <div id="outwrap">
+      <iframe id="frame" sandbox="allow-scripts allow-modals allow-forms"></iframe>
+      <pre id="out"></pre>
+    </div>
+    <div id="expl"></div>
+  </section>
+</main>
+<div id="modal"><div class="box" id="mbox"></div></div><div id="toast"></div>
+<noscript><p style="padding:14px">كودلي محتاج JavaScript عشان يشتغل. Codely needs JavaScript enabled.</p></noscript>
+<nav class="seonav" aria-label="صفحات التعلم" style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;padding:6px 14px;font-size:13px"><a style="color:var(--acc)" href="/javascript/">تمارين JavaScript</a><a style="color:var(--acc)" href="/python/">تمارين Python</a><a style="color:var(--acc)" href="/sql/">تمارين SQL</a><a style="color:var(--acc)" href="/html/">تمارين HTML/CSS</a></nav>
+<footer id="note">اللغات اللي بتشتغل فعلًا في المتصفح: HTML/CSS/JS وJavaScript وPython وSQL. مفيش C++ أو Java لأنهم محتاجين سيرفر. | Runs JavaScript, Python, SQL and HTML in your browser. Free, no sign-up.</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const LANGS={
+ web:{name:'HTML/CSS/JS',file:'index.html',code:`<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body{font-family:sans-serif;text-align:center;padding:30px}
+  button{padding:10px 20px;font-size:18px}
+</style>
+</head>
+<body>
+  <h1 id="t">أهلا يا بيشوي 👋</h1>
+  <button onclick="count()">دوس عليا</button>
+  <script>
+    let n = 0;
+    function count(){
+      n++;
+      document.getElementById("t").textContent = "دوست " + n + " مرة";
+    }
+  <\/script>
+</body>
+</html>`},
+ js:{name:'JavaScript',file:'main.js',code:`// اكتب JavaScript واضغط شغّل
+function fib(n){
+  return n < 2 ? n : fib(n-1) + fib(n-2);
+}
+for (let i = 0; i < 10; i++){
+  console.log("fib(" + i + ") =", fib(i));
+}`},
+ py:{name:'Python',file:'main.py',code:`# Python بيشتغل في المتصفح (Pyodide)
+def square(n):
+    return n * n
+
+for i in range(1, 6):
+    print(i, "تربيعها", square(i))`},
+ sql:{name:'SQL',file:'query.sql',code:`-- SQLite بيشتغل في المتصفح
+CREATE TABLE students(id INTEGER PRIMARY KEY, name TEXT, grade INT);
+INSERT INTO students(name, grade) VALUES ('Mina',90),('Mark',75),('Sara',88);
+SELECT name, grade FROM students WHERE grade > 80 ORDER BY grade DESC;`}
+};
+let cur='web';
+const saved=JSON.parse(localStorage.getItem('pg_code')||'{}');
+function render(){
+  $('langs').innerHTML='';
+  for(const k in LANGS){const b=document.createElement('button');b.className='lang'+(k===cur?' on':'');b.textContent=LANGS[k].name;b.onclick=()=>{store();mission=null;cur=k;load()};$('langs').appendChild(b)}
+}
+function store(){saved[mission?'m'+mission.id:cur]=$('code').value;localStorage.setItem('pg_code',JSON.stringify(saved));if(typeof syncNow==='function')syncNow()}
+function load(){
+  render();$('code').value=mission?(saved['m'+mission.id]??mission.starter):(saved[cur]??LANGS[cur].code);$('fname').textContent=LANGS[cur].file;showMission();
+  $('frame').style.display='none';$('out').style.display='block';$('out').textContent='';
+  clearExpl();gutter();$('status').textContent='جاهز';
+}
+function gutter(bad){
+  const n=$('code').value.split('\n').length;let s='';
+  for(let i=1;i<=n;i++)s+=(i===bad?'<span class="bad">'+i+'</span>':i)+'\n';
+  $('gut').innerHTML=s;$('gut').scrollTop=$('code').scrollTop;
+}
+$('code').addEventListener('input',()=>{gutter();store()});
+$('code').addEventListener('scroll',()=>$('gut').scrollTop=$('code').scrollTop);
+$('code').addEventListener('keydown',e=>{
+  if(e.key==='Tab'){e.preventDefault();const t=e.target,s=t.selectionStart;t.setRangeText('    ',s,t.selectionEnd,'end');gutter();}
+  if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();run()}
+});
+function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+function clearExpl(){$('expl').style.display='none';$('expl').className=''}
+
+/* ---------- شرح الأخطاء بالعربي ---------- */
+const RULES={
+ js:[
+  [/(\w+) is not defined/,m=>`المتغير أو الدالة <code>${m[1]}</code> مش معرّفة. يا إما كاتبها غلط (JavaScript حساسة للحروف الكبيرة والصغيرة)، يا إما نسيت تعرّفها بـ <code>let</code> أو <code>const</code> قبل ما تستخدمها.`],
+  [/Cannot read propert(?:y|ies) of (undefined|null)(?: \(reading '(.+?)'\))?/,m=>`بتحاول تقرا <code>${m[2]||'خاصية'}</code> من حاجة قيمتها <code>${m[1]}</code>، يعني الحاجة دي مش موجودة. اتأكد إن المتغير اتعمله قيمة، أو إن العنصر اتلقى في الصفحة قبل ما تستخدمه.`],
+  [/Cannot set propert(?:y|ies) of (undefined|null)/,m=>`بتحاول تكتب في خاصية جوه حاجة قيمتها <code>${m[1]}</code>. غالبًا <code>getElementById</code> مرجعتش العنصر، اتأكد من الـ id.`],
+  [/(.+) is not a function/,m=>`<code>${m[1]}</code> مش دالة وانت بتناديها كأنها دالة. اتأكد من الاسم ومن إنك مش بتناديها على قيمة تانية (رقم أو نص أو undefined).`],
+  [/Assignment to constant variable/,()=>`معرّف المتغير بـ <code>const</code> وده معناه إنه ميتغيرش. لو عايز تغيّر قيمته استخدم <code>let</code>.`],
+  [/Identifier '(.+)' has already been declared/,m=>`<code>${m[1]}</code> معرّفه قبل كده بنفس الاسم. غيّر الاسم أو شيل التعريف التاني.`],
+  [/Unexpected end of input/,()=>`الكود خلص بدري: غالبًا فاتحة قوس <code>{</code> أو <code>(</code> ومقفلتوش.`],
+  [/Unexpected token '?(.+?)'?$/,m=>`فيه رمز <code>${m[1]}</code> في مكان غلط. دور على قوس أو فاصلة أو علامة ناقصة أو زيادة قبل السطر ده أو فيه.`],
+  [/missing \) after argument list/,()=>`قوس <code>)</code> ناقص بعد الـ arguments، أو فاصلة <code>,</code> ناقصة بين القيم.`],
+  [/Invalid or unexpected token/,()=>`فيه رمز مش مفهوم، غالبًا علامة تنصيص <code>"</code> مفتوحة ومتقفلتش، أو حرف غريب.`],
+  [/Maximum call stack size exceeded/,()=>`دالة بتنادي نفسها من غير نهاية (recursion لا نهائي). لازم تحط شرط يوقفها.`],
+  [/Cannot access '(.+)' before initialization/,m=>`بتستخدم <code>${m[1]}</code> قبل السطر اللي بيعرّفه بـ <code>let</code>/<code>const</code>. انقل التعريف لفوق.`],
+  [/(.+) is not iterable/,m=>`<code>${m[1]}</code> مش حاجة ينفع تلف عليها بـ <code>for...of</code> (لازم array أو نص).`],
+  [/Invalid array length/,()=>`طول الـ array غلط (رقم سالب أو كسر).`],
+  [/Unexpected string|Unexpected number/,()=>`نص أو رقم جه في مكان غلط، غالبًا فاصلة أو عملية ناقصة قبله.`],
+  [/await is only valid/,()=>`<code>await</code> مينفعش إلا جوه دالة <code>async</code>.`],
+  [/Unexpected identifier/,()=>`كلمة جت في مكان مش متوقع، غالبًا ناسي فاصلة أو <code>;</code> أو عامل غلطة في اسم الكلمة المحجوزة.`]
+ ],
+ py:[
+  [/NameError: name '(.+)' is not defined/,m=>`الاسم <code>${m[1]}</code> مش معرّف. يا إما كاتبه غلط (Python حساسة للحروف) يا إما نسيت تديله قيمة أو تعمل <code>import</code> قبل ما تستخدمه.`],
+  [/IndentationError: expected an indented block/,()=>`بعد <code>:</code> (زي بعد if أو for أو def) لازم السطر اللي بعده يتحرك لجوه بمسافات (4 مسافات).`],
+  [/IndentationError: unexpected indent/,()=>`فيه مسافات زيادة في بداية سطر مفروض يبقى على نفس مستوى اللي قبله.`],
+  [/IndentationError|TabError/,()=>`المسافات في بداية السطور مش متظبطة. في Python الإزاحة هي اللي بتحدد الكود جوه إيه.`],
+  [/SyntaxError: (?:expected ':'|invalid syntax)/,()=>`الجملة مكتوبة غلط. غالبًا نسيت <code>:</code> في آخر سطر if/for/while/def، أو قوس ناقص.`],
+  [/SyntaxError: '\(' was never closed|was never closed/,()=>`فاتح قوس ومقفلتوش. راجع الأقواس والتنصيص.`],
+  [/SyntaxError: unterminated string literal/,()=>`نص (string) فتحت له علامة تنصيص ومقفلتوش.`],
+  [/ZeroDivisionError/,()=>`بتقسم على صفر، ودي عملية مستحيلة. اتأكد إن المقسوم عليه مش بصفر.`],
+  [/TypeError: unsupported operand type\(s\) for (.+): '(\w+)' and '(\w+)'/,m=>`مينفعش تعمل <code>${m[1]}</code> بين <code>${m[2]}</code> و<code>${m[3]}</code>. حوّل النوع الأول، مثلًا <code>int("5")</code> أو <code>str(5)</code>.`],
+  [/TypeError: can only concatenate str \(not "(\w+)"\) to str/,m=>`مينفعش تجمع نص مع <code>${m[1]}</code>. حوّله بـ <code>str()</code> الأول.`],
+  [/TypeError: '(\w+)' object is not callable/,m=>`بتنادي على <code>${m[1]}</code> كأنه دالة، وهو مش دالة. غالبًا سميت متغير بنفس اسم دالة.`],
+  [/TypeError: (\w+)\(\) takes (.+) but (.+) (?:was|were) given/,m=>`الدالة <code>${m[1]}</code> بتستقبل ${m[2]} arguments بس انت بعت ${m[3]}.`],
+  [/IndexError/,()=>`بتطلب عنصر رقمه برا حدود الليست. الترقيم بيبدأ من 0 وآخر رقم هو <code>len(list)-1</code>.`],
+  [/KeyError: (.+)/,m=>`المفتاح <code>${m[1]}</code> مش موجود في الـ dictionary. استخدم <code>d.get(key)</code> أو اتأكد من الاسم.`],
+  [/ValueError: invalid literal for int\(\)/,()=>`بتحوّل نص لرقم بـ <code>int()</code> والنص مش رقم صالح.`],
+  [/AttributeError: '(\w+)' object has no attribute '(.+)'/,m=>`النوع <code>${m[1]}</code> معندوش حاجة اسمها <code>${m[2]}</code>. راجع الاسم أو النوع.`],
+  [/ModuleNotFoundError: No module named '(.+)'/,m=>`المكتبة <code>${m[1]}</code> مش موجودة هنا. المكتبات الأساسية بتشتغل، لكن مش كل حاجة مثبتة في المتصفح.`],
+  [/TypeError: '(\w+)' object is not subscriptable/,m=>`مينفعش تستخدم <code>[ ]</code> على <code>${m[1]}</code>. اتأكد إنه ليست أو نص أو dictionary.`],
+  [/TypeError: unhashable type: '(\w+)'/,m=>`<code>${m[1]}</code> مينفعش يبقى مفتاح في dictionary أو عنصر في set.`],
+  [/TypeError: can't multiply sequence/,()=>`بتضرب نص في نص. حوّل واحد منهم لرقم بـ <code>int()</code>.`],
+  [/TypeError: '(\w+)' object is not iterable/,m=>`<code>${m[1]}</code> مينفعش تلف عليه بـ <code>for</code>. لو رقم استخدم <code>range()</code>.`],
+  [/ValueError: too many values to unpack/,()=>`عدد المتغيرات على الشمال أقل من القيم اللي على اليمين.`],
+  [/ValueError: could not convert string to float/,()=>`النص ده مش رقم عشان يتحول بـ <code>float()</code>.`],
+  [/UnboundLocalError.*'(\w+)'/,m=>`بتستخدم <code>${m[1]}</code> جوه دالة قبل ما تديله قيمة. اديله قيمة جوه الدالة أو مرّره كـ argument.`],
+  [/FileNotFoundError/,()=>`الملف مش موجود. المتصفح معندوش ملفات حقيقية، جرّب من غير قراءة ملفات.`],
+  [/EOL while scanning|unterminated/,()=>`نص فتحت له تنصيص ومقفلتوش.`],
+  [/RecursionError/,()=>`دالة بتنادي نفسها من غير نهاية. حط شرط يوقفها.`]
+ ],
+ sql:[
+  [/no such table: (.+)/,m=>`الجدول <code>${m[1]}</code> مش موجود. اعمله بـ <code>CREATE TABLE</code> الأول أو راجع الاسم.`],
+  [/no such column: (.+)/,m=>`العمود <code>${m[1]}</code> مش موجود في الجدول. راجع الاسم.`],
+  [/near "(.+?)": syntax error/,m=>`فيه غلط في الكتابة عند <code>${m[1]}</code>. غالبًا فاصلة زيادة أو كلمة ناقصة أو <code>;</code> مكانها غلط.`],
+  [/incomplete input/,()=>`الجملة ناقصة. غالبًا قوس مفتوح أو جملة مخلصتش.`],
+  [/table (.+) already exists/,m=>`الجدول <code>${m[1]}</code> موجود فعلًا. استخدم <code>CREATE TABLE IF NOT EXISTS</code>.`],
+  [/UNIQUE constraint failed/,()=>`بتدخل قيمة مكررة في عمود لازم قيمته متتكررش.`],
+  [/ambiguous column name: (.+)/,m=>`العمود <code>${m[1]}</code> موجود في أكتر من جدول. اكتب <code>جدول.${m[1]}</code>.`],
+  [/misuse of aggregate/,()=>`دالة تجميع (<code>COUNT/SUM/AVG</code>) في مكان غلط. الفلترة عليها بتبقى بـ <code>HAVING</code> مش <code>WHERE</code>.`],
+  [/no such function: (.+)/,m=>`الدالة <code>${m[1]}</code> مش موجودة في SQLite. راجع الاسم.`],
+  [/(\d+) values for (\d+) columns/,m=>`دخلت ${m[1]} قيم لـ ${m[2]} أعمدة. لازم العدد يتساوى.`],
+  [/NOT NULL constraint failed/,()=>`عمود ممنوع يبقى فاضي وانت مديتوش قيمة.`]
+ ]
+};
+const TYPES={SyntaxError:'غلطة في كتابة الكود نفسه (قوس أو علامة ناقصة)',TypeError:'استخدمت قيمة من نوع غلط للعملية دي',ReferenceError:'استخدمت اسم مش معرّف',ValueError:'القيمة نوعها صح بس محتواها غلط',NameError:'اسم مش معرّف',IndexError:'رقم عنصر برا حدود الليست',KeyError:'مفتاح مش موجود',AttributeError:'بتطلب حاجة مش موجودة في الكائن ده',RangeError:'رقم برا المدى المسموح'};
+function typeHint(raw){for(const k in TYPES)if(raw.includes(k))return 'نوع الغلطة <code>'+k+'</code>: '+TYPES[k]+'. اقرا رسالة الخطأ تحت وابدأ من السطر المحدد.';return 'مفيش شرح جاهز للغلطة دي. اقرا رسالة الخطأ تحت وابدأ من السطر المحدد.'}
+let hadErr=false,lastOut='';
+function explain(kind,raw,line){
+  const k=kind==='web'?'js':kind;let msg=null;
+  for(const [re,fn] of (RULES[k]||[])){const m=raw.match(re);if(m){msg=fn(m);break}}
+  hadErr=true;const ex=$('expl');ex.className='';ex.style.display='block';
+  ex.innerHTML='<b>❌ فيه غلط'+(line?' في سطر '+line:'')+'</b><br>'+(msg||typeHint(raw))+'<div class="raw">'+esc(raw)+'</div>';
+  if(line)gutter(line);
+}
+function ok(t){const ex=$('expl');ex.className='good';ex.style.display='block';ex.innerHTML='✅ '+t}
+
+/* ---------- JS / HTML داخل iframe ---------- */
+let pending=null;
+window.addEventListener('message',e=>{
+  const d=e.data;if(!d||d.pg!==1||e.source!==$('frame').contentWindow)return;
+  if(d.t==='log'){$('out').innerHTML+=(d.err?'<span class="e">'+esc(d.m)+'</span>':esc(d.m))+'\n'}
+  if(d.t==='error'){jsErr=d;}
+});
+let jsErr=null;
+const PRE=`<script>(function(){
+function s(t,m,x){parent.postMessage(Object.assign({pg:1,t:t,m:m},x||{}),'*')}
+function f(a){return Array.prototype.map.call(a,function(v){if(typeof v==='object'&&v!==null){try{return JSON.stringify(v,null,2)}catch(e){return String(v)}}return String(v)}).join(' ')}
+['log','info','warn','error'].forEach(function(k){var o=console[k];console[k]=function(){s('log',(k==='error'?'':'')+f(arguments),{err:k==='error'||k==='warn'});}});
+window.addEventListener('error',function(e){s('error',e.message,{line:e.lineno})});
+window.addEventListener('unhandledrejection',function(e){s('error',String(e.reason&&e.reason.message||e.reason),{line:0})});
+})();<\/script>`;
+function runWeb(kind){
+  return new Promise(res=>{
+    jsErr=null;const code=$('code').value;let html,offset=0;
+    if(kind==='js'){
+      $('frame').style.display='none';$('out').style.display='block';
+      const head='<!DOCTYPE html><html><body>'+PRE+'<script>\n';
+      offset=(head.match(/\n/g)||[]).length;
+      html=head+code+'\n<\/script></body></html>';
+    }else{
+      $('out').style.display='none';$('frame').style.display='block';
+      // نضيف السكريبت في الأول، والـ offset بنحسبه من مكان الكود الأصلي
+      html=PRE+code;offset=(PRE.match(/\n/g)||[]).length;
+    }
+    $('frame').onload=()=>setTimeout(()=>{
+      if(jsErr){const line=jsErr.line?jsErr.line-offset:0;explain(kind,jsErr.m,line>0?line:0)}
+      else ok(kind==='js'?'اتنفذ من غير أخطاء.':'الصفحة اشتغلت من غير أخطاء. جرّب تدوس على العناصر في النتيجة.');
+      res();
+    },350);
+    $('frame').srcdoc=html;
+  });
+}
+
+/* ---------- Python (Pyodide) ---------- */
+let pyP=null;
+function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('تعذر تحميل '+src));document.head.appendChild(s)})}
+function getPy(){
+  if(!pyP)pyP=(async()=>{
+    await loadScript('https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js');
+    return await loadPyodide();
+  })();
+  return pyP;
+}
+async function runPy(){
+  $('status').textContent='بحمّل Python لأول مرة...';
+  let py;try{py=await getPy()}catch(e){pyP=null;$('out').innerHTML='<span class="e">محتاج نت عشان تحمّل Python أول مرة.</span>';return}
+  $('status').textContent='بيشتغل...';
+  py.setStdout({batched:s=>{$('out').textContent+=s+'\n'}});
+  py.setStderr({batched:s=>{$('out').innerHTML+='<span class="e">'+esc(s)+'</span>\n'}});
+  try{
+    py.globals.clear&&0;
+    await py.runPythonAsync($('code').value);
+    ok('اتنفذ من غير أخطاء.');
+  }catch(e){
+    const raw=String(e.message||e);
+    let line=0;const mm=[...raw.matchAll(/File "<exec>", line (\d+)/g)];
+    if(mm.length)line=+mm[mm.length-1][1];
+    const sm=raw.match(/line (\d+)/);if(!line&&sm)line=+sm[1];
+    const lines=raw.trim().split('\n');
+    explain('py',lines.slice(-1)[0]==='^'?lines.filter(l=>/Error/.test(l)).pop()||raw:lines[lines.length-1],line);
+    $('expl').querySelector('.raw').textContent=raw.trim().split('\n').slice(-6).join('\n');
+  }
+}
+
+/* ---------- SQL (sql.js) ---------- */
+let sqlP=null;
+function getSql(){
+  if(!sqlP)sqlP=(async()=>{
+    const base='https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/';
+    await loadScript(base+'sql-wasm.js');
+    return await initSqlJs({locateFile:f=>base+f});
+  })();
+  return sqlP;
+}
+async function runSql(){
+  $('status').textContent='بحمّل SQL لأول مرة...';
+  let S;try{S=await getSql()}catch(e){sqlP=null;$('out').innerHTML='<span class="e">محتاج نت عشان تحمّل SQL أول مرة.</span>';return}
+  $('status').textContent='بيشتغل...';
+  const db=new S.Database();
+  try{
+    const rs=db.exec($('code').value);let h='';
+    if(!rs.length)h='اتنفذت الأوامر. (مفيش نتيجة جدول)';
+    for(const r of rs){h+='<table><tr>'+r.columns.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr>'+r.values.map(v=>'<tr>'+v.map(c=>'<td>'+esc(c===null?'NULL':c)+'</td>').join('')+'</tr>').join('')+'</table>'}
+    $('out').innerHTML=h;lastOut=rs.map(r=>r.values.map(v=>v.join('|')).join('\n')).join('\n');ok('اتنفذت من غير أخطاء.');
+  }catch(e){explain('sql',String(e.message||e),0)}
+  db.close();
+}
+
+async function run(){
+  hadErr=false;lastOut='';touchDay();
+  const b=$('run');b.disabled=true;$('out').textContent='';clearExpl();gutter();store();
+  const t0=performance.now();
+  try{
+    if(cur==='web')await runWeb('web');
+    else if(cur==='js')await runWeb('js');
+    else if(cur==='py')await runPy();
+    else if(cur==='sql')await runSql();
+  if(cur==='js'||cur==='py')lastOut=$('out').textContent;
+  }finally{b.disabled=false;$('status').textContent='خلص في '+Math.round(performance.now()-t0)+' ms'}
+}
+$('run').onclick=run;
+
+/* ---------- اشرح الكود ---------- */
+const XR={
+ js:[[/^\s*\/\/(.*)$/,m=>'تعليق، الكمبيوتر بيتجاهله وهو للقارئ بس.'],
+  [/^\s*(let|const|var)\s+(\w+)\s*=\s*(.+?);?\s*$/,m=>`بيعرّف متغير اسمه <code>${m[2]}</code> وبيحط فيه <code>${m[3]}</code>${m[1]==='const'?' (ثابت، مينفعش يتغير)':''}.`],
+  [/console\.log\((.*)\)/,m=>`بيطبع <code>${m[1]}</code> في النتيجة.`],
+  [/^\s*function\s+(\w+)\s*\((.*?)\)/,m=>`بيعرّف دالة اسمها <code>${m[1]}</code>${m[2]?' بتستقبل: <code>'+m[2]+'</code>':''}. الدالة كود بتناديه وقت ما تحتاجه.`],
+  [/^\s*for\s*\(/,()=>'حلقة <code>for</code>: بتكرر الكود اللي جواها كذا مرة حسب الشرط.'],
+  [/^\s*while\s*\(/,()=>'حلقة <code>while</code>: بتكرر طول ما الشرط صح.'],
+  [/^\s*(?:\}\s*)?else if\s*\(/,()=>'شرط تاني بيتجرب لو اللي قبله غلط.'],
+  [/^\s*(?:\}\s*)?else/,()=>'لو كل الشروط اللي فاتت غلط بينفذ ده.'],
+  [/^\s*if\s*\(/,()=>'شرط <code>if</code>: الكود جواه بيشتغل لو الشرط صح بس.'],
+  [/^\s*return\b(.*)/,m=>`بيرجّع <code>${m[1].replace(/;$/,'').trim()}</code> كنتيجة للدالة ويخرج منها.`],
+  [/addEventListener\(\s*['"](\w+)['"]/,m=>`بيستنى حدث <code>${m[1]}</code> (زي الضغط) وساعتها بينفذ كود.`],
+  [/document\.getElementById\(['"](.+?)['"]\)/,m=>`بيجيب العنصر اللي الـ id بتاعه <code>${m[1]}</code> من الصفحة.`],
+  [/^\s*[\w.\[\]]+\s*(\+\+|--|\+=|-=)/,()=>'بيزوّد أو بيقلّل قيمة متغير.'],
+  [/^\s*[\w.\[\]]+\s*=\s*(.+?);?\s*$/,m=>`بيغيّر القيمة لـ <code>${m[1]}</code>.`],
+  [/^\s*[\}\{\)]+;?\s*$/,()=>'قفل أو فتح بلوك كود.']],
+ py:[[/^\s*#(.*)$/,()=>'تعليق، بيتجاهله الكمبيوتر.'],
+  [/^\s*print\((.*)\)\s*$/,m=>`بيطبع <code>${m[1]}</code> في النتيجة.`],
+  [/^\s*def\s+(\w+)\s*\((.*?)\)\s*:/,m=>`بيعرّف دالة اسمها <code>${m[1]}</code>${m[2]?' بتستقبل: <code>'+m[2]+'</code>':''}. الكود اللي تحتها (متزاح) هو جسمها.`],
+  [/^\s*for\s+(\w+)\s+in\s+(.+):/,m=>`حلقة: بتاخد كل عنصر من <code>${m[2]}</code> وتحطه في <code>${m[1]}</code> وتنفذ الكود اللي تحتها.`],
+  [/^\s*while\s+(.+):/,m=>`حلقة بتكرر طول ما <code>${m[1]}</code> صح.`],
+  [/^\s*elif\s+(.+):/,m=>`شرط تاني: لو اللي قبله غلط وده صح <code>${m[1]}</code>.`],
+  [/^\s*if\s+(.+):/,m=>`لو <code>${m[1]}</code> صح، بينفذ الكود اللي تحته.`],
+  [/^\s*else\s*:/,()=>'لو كل الشروط اللي فاتت غلط بينفذ ده.'],
+  [/^\s*return\b(.*)/,m=>`بيرجّع <code>${m[1].trim()}</code> كنتيجة للدالة.`],
+  [/^\s*(?:import|from)\s+(\w+)/,m=>`بيستدعي مكتبة <code>${m[1]}</code>.`],
+  [/^\s*(\w+)\s*=\s*\[(.*)\]\s*$/,m=>`بيعمل ليست اسمها <code>${m[1]}</code> فيها <code>${m[2]}</code>.`],
+  [/^\s*(\w+)\s*=\s*(.+)$/,m=>`بيعرّف متغير <code>${m[1]}</code> وبيحط فيه <code>${m[2]}</code>.`]],
+ sql:[[/^\s*--(.*)$/,()=>'تعليق.'],
+  [/CREATE\s+TABLE\s+(\w+)/i,m=>`بيعمل جدول جديد اسمه <code>${m[1]}</code>.`],
+  [/INSERT\s+INTO\s+(\w+)/i,m=>`بيضيف صفوف جديدة في جدول <code>${m[1]}</code>.`],
+  [/^\s*SELECT\s+(.+?)(?:\s+FROM\s+(\w+))?/i,m=>`بيجيب <code>${m[1]}</code>${m[2]?' من جدول <code>'+m[2]+'</code>':''}.`],
+  [/^\s*WHERE\s+(.+)/i,m=>`فلتر: بيرجّع الصفوف اللي <code>${m[1].replace(/;$/,'')}</code> بس.`],
+  [/^\s*ORDER\s+BY\s+(.+)/i,m=>`بيرتّب النتيجة حسب <code>${m[1].replace(/;$/,'')}</code>.`],
+  [/^\s*UPDATE\s+(\w+)/i,m=>`بيعدّل بيانات في <code>${m[1]}</code>.`],
+  [/^\s*DELETE\s+FROM\s+(\w+)/i,m=>`بيمسح صفوف من <code>${m[1]}</code>.`]],
+ web:[[/<!DOCTYPE/i,()=>'بيقول للمتصفح إن ده ملف HTML.'],
+  [/<(html|head|body)\b/i,m=>`بداية جزء <code>${m[1]}</code> في الصفحة.`],
+  [/<style/i,()=>'هنا بتبدأ تنسيقات CSS (الألوان والأحجام).'],
+  [/<script/i,()=>'هنا بيبدأ كود JavaScript.'],
+  [/<h([1-6])/i,m=>`عنوان من مستوى ${m[1]} (1 أكبر عنوان).`],
+  [/<button/i,()=>'زرار في الصفحة.'],
+  [/<p\b/i,()=>'فقرة نص.'],
+  [/<div/i,()=>'صندوق بيجمّع عناصر.'],
+  [/<img/i,()=>'صورة.'],
+  [/<a\b/i,()=>'لينك.'],
+  [/^\s*[\w#.\-\s,]+\{/,()=>'بداية قاعدة CSS لعنصر معيّن.'],
+  [/^\s*[\w-]+\s*:\s*.+;/,()=>'خاصية CSS: بتغيّر شكل العنصر.']]
+};
+function explainCode(){
+  const k=cur, rules=[...(XR[k]||[])]; if(k==='web')rules.push(...XR.js);
+  const lines=$('code').value.split('\n');let h='',n=0;
+  lines.forEach((ln,i)=>{
+    if(!ln.trim())return;n++;if(n>60)return;
+    let t=null;for(const [re,fn] of rules){const m=ln.match(re);if(m){t=fn(m);break}}
+    h+=`<li value="${i+1}">${t||'سطر مش من القواعد الجاهزة عندي، اقراه مع اللي حواليه.'}<span class="src">${esc(ln.trim())}</span></li>`;
+  });
+  const ex=$('expl');clearExpl();ex.className='info';ex.style.display='block';
+  ex.innerHTML='<b>💡 شرح الكود سطر بسطر</b> <span class="raw" style="display:inline">(شرح آلي بقواعد جاهزة للأنماط الشائعة، مش ذكاء اصطناعي)</span><ol>'+h+'</ol>';
+}
+$('bexp').onclick=explainCode;
+
+/* ---------- اللعبة ---------- */
+const STAGES=[
+ {id:1,name:'المرحلة 1: أولى خطوات JavaScript',icon:'🟡',badge:'🥉 مبتدئ الجافاسكربت'},
+ {id:2,name:'المرحلة 2: ثعبان Python',icon:'🐍',badge:'🥈 صائد الثعابين'},
+ {id:3,name:'المرحلة 3: بيانات SQL',icon:'🗄️',badge:'🥇 سيد الداتا'},
+ {id:4,name:'المرحلة 4: صفحات HTML',icon:'🌐',badge:'🏆 بنّاء الويب'}];
+const M=[
+ {id:1,st:1,lang:'js',title:'أهلا يا عالم',xp:30,task:'اطبع الجملة <b>أهلا يا عالم</b> بـ <code>console.log</code>.',hint:'console.log("أهلا يا عالم");',starter:'// اطبع: أهلا يا عالم\n',expect:'أهلا يا عالم'},
+ {id:2,st:1,lang:'js',title:'جمع متغيرين',xp:35,task:'اطبع مجموع <code>a</code> و <code>b</code>.',hint:'console.log(a + b);',starter:'let a = 5;\nlet b = 7;\n// اطبع مجموعهم\n',expect:'12'},
+ {id:3,st:1,lang:'js',title:'عدّ من 1 لـ 5',xp:40,task:'اطبع الأرقام من 1 لحد 5، كل رقم في سطر.',hint:'for (let i = 1; i <= 5; i++) { console.log(i); }',starter:'// استخدم حلقة for\n',expect:'1\n2\n3\n4\n5'},
+ {id:4,st:1,lang:'js',title:'دالة الضعف',xp:50,task:'كمّل الدالة <code>twice</code> بحيث ترجّع الرقم × 2.',hint:'return n * 2;',starter:'function twice(n){\n  // اكتب هنا\n}\nconsole.log(twice(4));\nconsole.log(twice(10));\n',expect:'8\n20'},
+ {id:5,st:2,lang:'py',title:'أول print',xp:30,task:'اطبع <b>Hello</b>.',hint:'print("Hello")',starter:'# اطبع Hello\n',expect:'Hello'},
+ {id:6,st:2,lang:'py',title:'كبير ولا صغير',xp:45,task:'كمّل الدالة: لو الرقم أكبر من 10 رجّع <b>كبير</b> غير كده <b>صغير</b>.',hint:'if n > 10:\n    return "كبير"\nreturn "صغير"',starter:'def size(n):\n    # اكتب هنا\n    pass\n\nprint(size(3))\nprint(size(50))\n',expect:'صغير\nكبير'},
+ {id:7,st:2,lang:'py',title:'مجموع 1 لـ 10',xp:45,task:'احسب واطبع مجموع الأرقام من 1 لـ 10.',hint:'total = 0\nfor i in range(1, 11):\n    total += i\nprint(total)',starter:'total = 0\n# اكتب الحلقة\nprint(total)\n',expect:'55'},
+ {id:8,st:2,lang:'py',title:'أكبر رقم وعددهم',xp:50,task:'اطبع أكبر رقم في الليست، وبعده في سطر تاني عدد العناصر.',hint:'print(max(nums))\nprint(len(nums))',starter:'nums = [3, 8, 1, 9]\n',expect:'9\n4'},
+ {id:9,st:3,lang:'sql',title:'هات كل الأسماء',xp:45,task:'اعرض أسماء الطلاب كلهم (عمود name بس).',hint:'SELECT name FROM students;',starter:'CREATE TABLE students(id INTEGER PRIMARY KEY, name TEXT, grade INT);\nINSERT INTO students(name, grade) VALUES (\'Mina\',90),(\'Mark\',75),(\'Sara\',88);\n-- اكتب الـ SELECT هنا\n',expect:'Mina\nMark\nSara'},
+ {id:10,st:3,lang:'sql',title:'الشاطرين بس',xp:60,task:'اعرض الاسم والدرجة للي درجته أكتر من 80، مرتبين من الأعلى للأقل.',hint:'SELECT name, grade FROM students WHERE grade > 80 ORDER BY grade DESC;',starter:'CREATE TABLE students(id INTEGER PRIMARY KEY, name TEXT, grade INT);\nINSERT INTO students(name, grade) VALUES (\'Mina\',90),(\'Mark\',75),(\'Sara\',88);\n',expect:'Mina|90\nSara|88'},
+ {id:11,st:4,lang:'web',title:'عنوان الصفحة',xp:40,task:'اعمل صفحة فيها عنوان <code>&lt;h1&gt;</code> مكتوب جواه نص.',hint:'<h1>اسمي بيشوي</h1>',starter:'<!DOCTYPE html>\n<html>\n<body>\n  <!-- اكتب العنوان هنا -->\n</body>\n</html>',test:c=>/<h1[^>]*>\s*[^<\s][^<]*<\/h1>/i.test(c)},
+ {id:12,st:4,lang:'web',title:'زرار شغال',xp:60,task:'اعمل زرار <code>&lt;button&gt;</code> بـ <code>onclick</code> بينفذ كود لما تدوس عليه.',hint:'<button onclick="alert(\'تم\')">دوس</button>',starter:'<!DOCTYPE html>\n<html>\n<body>\n  <!-- اكتب الزرار هنا -->\n</body>\n</html>',test:c=>/<button[^>]*onclick\s*=/i.test(c)},
+ {id:13,st:1,lang:'js',title:'تمرين: زوجي ولا فردي',xp:50,task:'اكتب دالة <code>isEven(n)</code> ترجّع <code>true</code> لو الرقم زوجي.',hint:'function isEven(n){ return n % 2 === 0; }',starter:'function isEven(n){\n  // اكتب هنا\n}\n',tests:[['isEven(4)','true'],['isEven(7)','false'],['isEven(0)','true']]},
+ {id:14,st:1,lang:'js',title:'تمرين: أكبر رقمين',xp:55,task:'اكتب دالة <code>maxOf(a,b)</code> ترجّع الأكبر.',hint:'return a > b ? a : b;',starter:'function maxOf(a,b){\n}\n',tests:[['maxOf(3,9)','9'],['maxOf(10,2)','10'],['maxOf(-1,-5)','-1']]},
+ {id:15,st:2,lang:'py',title:'تمرين: عكس النص',xp:55,task:'اكتب دالة <code>rev(s)</code> ترجّع النص معكوس.',hint:'return s[::-1]',starter:'def rev(s):\n    pass\n',tests:[['rev("abc")','cba'],['rev("python")','nohtyp'],['rev("")','']]},
+ {id:16,st:2,lang:'py',title:'تمرين: عدّ الحروف المتحركة',xp:65,task:'اكتب دالة <code>vowels(s)</code> ترجّع عدد حروف a,e,i,o,u.',hint:'return sum(1 for c in s.lower() if c in "aeiou")',starter:'def vowels(s):\n    pass\n',tests:[['vowels("hello")','2'],['vowels("sky")','0'],['vowels("AEIOU")','5']]},
+ {id:17,st:3,lang:'sql',title:'تمرين: عدد الطلاب',xp:60,task:'اعرض عدد الطلاب اللي درجتهم 80 أو أكتر (رقم واحد).',hint:'SELECT COUNT(*) FROM students WHERE grade >= 80;',starter:'CREATE TABLE students(id INTEGER PRIMARY KEY, name TEXT, grade INT);\nINSERT INTO students(name, grade) VALUES (\'Mina\',90),(\'Mark\',75),(\'Sara\',88),(\'Ola\',80);\n',expect:'3'},
+ {id:18,st:4,lang:'web',title:'تمرين: قايمة',xp:60,task:'اعمل قايمة <code>&lt;ul&gt;</code> فيها <code>&lt;li&gt;</code> اتنين على الأقل.',hint:'<ul><li>1</li><li>2</li></ul>',starter:'<!DOCTYPE html>\n<html>\n<body>\n</body>\n</html>',test:c=>(c.match(/<li[ >]/gi)||[]).length>=2&&/<ul/i.test(c)},
+ {id:28,st:1,lang:"js",title:"تمرين: مجموع ليست",xp:50,task:"اكتب دالة <code>sum(arr)</code> ترجّع مجموع الأرقام في الـ array.",hint:"let t=0; for(const x of arr) t+=x; return t;",starter:"function sum(arr){\n}\n",tests:[["sum([1,2,3])", "6"], ["sum([])", "0"], ["sum([5])", "5"]]},
+ {id:29,st:1,lang:"js",title:"تمرين: عكس النص",xp:55,task:"اكتب دالة <code>rev(s)</code> ترجّع النص معكوس.",hint:"return s.split(\"\").reverse().join(\"\");",starter:"function rev(s){\n}\n",tests:[["rev(\"abc\")", "cba"], ["rev(\"js\")", "sj"], ["rev(\"\")", ""]]},
+ {id:30,st:1,lang:"js",title:"تمرين: العاملي",xp:60,task:"اكتب دالة <code>fact(n)</code> ترجّع n! (مثلًا 5! = 120).",hint:"return n<=1 ? 1 : n*fact(n-1);",starter:"function fact(n){\n}\n",tests:[["fact(5)", "120"], ["fact(0)", "1"], ["fact(3)", "6"]]},
+ {id:31,st:1,lang:"js",title:"تمرين: كلمة متماثلة",xp:60,task:"اكتب دالة <code>isPal(s)</code> ترجّع <code>true</code> لو النص بيتقرا زي بعضه من الاتجاهين.",hint:"return s === s.split(\"\").reverse().join(\"\");",starter:"function isPal(s){\n}\n",tests:[["isPal(\"madam\")", "true"], ["isPal(\"abc\")", "false"], ["isPal(\"a\")", "true"]]},
+ {id:32,st:1,lang:"js",title:"تمرين: الأرقام الزوجية بس",xp:65,task:"اكتب دالة <code>evens(arr)</code> ترجّع array فيها الزوجي بس.",hint:"return arr.filter(x => x % 2 === 0);",starter:"function evens(arr){\n}\n",tests:[["evens([1,2,3,4])", "2,4"], ["evens([1,3])", ""], ["evens([6])", "6"]]},
+ {id:33,st:1,lang:"js",title:"تمرين: أول حرف كبير",xp:65,task:"اكتب دالة <code>cap(s)</code> ترجّع النص وأول حرف فيه كبير.",hint:"return s[0].toUpperCase() + s.slice(1);",starter:"function cap(s){\n}\n",tests:[["cap(\"hello\")", "Hello"], ["cap(\"a\")", "A"], ["cap(\"code\")", "Code"]]},
+ {id:34,st:2,lang:"py",title:"تمرين: العاملي",xp:55,task:"اكتب دالة <code>fact(n)</code> ترجّع n!.",hint:"return 1 if n <= 1 else n * fact(n-1)",starter:"def fact(n):\n    pass\n",tests:[["fact(5)", "120"], ["fact(0)", "1"], ["fact(3)", "6"]]},
+ {id:35,st:2,lang:"py",title:"تمرين: رقم أولي",xp:65,task:"اكتب دالة <code>is_prime(n)</code> ترجّع <code>True</code> لو الرقم أولي.",hint:"n>1 وماله قاسم من 2 لـ n-1",starter:"def is_prime(n):\n    pass\n",tests:[["is_prime(7)", "True"], ["is_prime(8)", "False"], ["is_prime(2)", "True"], ["is_prime(1)", "False"]]},
+ {id:36,st:2,lang:"py",title:"تمرين: عدّ الكلمات",xp:55,task:"اكتب دالة <code>count_words(s)</code> ترجّع عدد الكلمات.",hint:"return len(s.split())",starter:"def count_words(s):\n    pass\n",tests:[["count_words(\"a b c\")", "3"], ["count_words(\"hello\")", "1"], ["count_words(\"\")", "0"]]},
+ {id:37,st:2,lang:"py",title:"تمرين: مربعات",xp:60,task:"اكتب دالة <code>squares(n)</code> ترجّع ليست مربعات من 1 لـ n.",hint:"return [i*i for i in range(1, n+1)]",starter:"def squares(n):\n    pass\n",tests:[["squares(3)", "[1, 4, 9]"], ["squares(1)", "[1]"], ["squares(0)", "[]"]]},
+ {id:38,st:2,lang:"py",title:"تمرين: فيزباز",xp:70,task:"اكتب دالة <code>fizz(n)</code>: لو يقبل القسمة على 3 رجّع Fizz، على 5 رجّع Buzz، على الاتنين FizzBuzz، غير كده الرقم كنص.",hint:"افحص 15 الأول",starter:"def fizz(n):\n    pass\n",tests:[["fizz(3)", "Fizz"], ["fizz(5)", "Buzz"], ["fizz(15)", "FizzBuzz"], ["fizz(7)", "7"]]},
+ {id:39,st:2,lang:"py",title:"تمرين: المتوسط",xp:60,task:"اكتب دالة <code>avg(lst)</code> ترجّع المتوسط الحسابي.",hint:"return sum(lst) / len(lst)",starter:"def avg(lst):\n    pass\n",tests:[["avg([2,4,6])", "4.0"], ["avg([5])", "5.0"], ["avg([1,2])", "1.5"]]},
+ {id:19,st:3,lang:"sql",title:"تمرين: كام طالب",xp:45,task:"اعرض عدد الطلاب كلهم (رقم واحد).",hint:"SELECT COUNT(*) FROM students;",starter:"CREATE TABLE students(id INTEGER PRIMARY KEY, name TEXT, grade INT);\nINSERT INTO students(name, grade) VALUES ('Mina',90),('Mark',75),('Sara',88),('Ola',80);\n",expect:"4"},
+ {id:20,st:3,lang:"sql",title:"تمرين: المتوسط",xp:50,task:"اعرض متوسط الدرجات.",hint:"SELECT AVG(grade) FROM students;",starter:"CREATE TABLE students(id INTEGER PRIMARY KEY, name TEXT, grade INT);\nINSERT INTO students(name, grade) VALUES ('Mina',90),('Mark',75),('Sara',88),('Ola',80);\n",expect:"83.25"},
+ {id:21,st:3,lang:"sql",title:"تمرين: أعلى درجة",xp:50,task:"اعرض أعلى درجة.",hint:"SELECT MAX(grade) FROM students;",starter:"CREATE TABLE students(id INTEGER PRIMARY KEY, name TEXT, grade INT);\nINSERT INTO students(name, grade) VALUES ('Mina',90),('Mark',75),('Sara',88),('Ola',80);\n",expect:"90"},
+ {id:22,st:3,lang:"sql",title:"تمرين: أسماء بحرف M",xp:55,task:"اعرض أسماء الطلاب اللي بتبدأ بحرف M.",hint:"SELECT name FROM students WHERE name LIKE 'M%';",starter:"CREATE TABLE students(id INTEGER PRIMARY KEY, name TEXT, grade INT);\nINSERT INTO students(name, grade) VALUES ('Mina',90),('Mark',75),('Sara',88),('Ola',80);\n",expect:"Mina\nMark"},
+ {id:23,st:3,lang:"sql",title:"تمرين: تعديل درجة",xp:60,task:"عدّل درجة Mark لـ 85، وبعدها اعرض اسمه ودرجته.",hint:"UPDATE students SET grade = 85 WHERE name = 'Mark';",starter:"CREATE TABLE students(id INTEGER PRIMARY KEY, name TEXT, grade INT);\nINSERT INTO students(name, grade) VALUES ('Mina',90),('Mark',75),('Sara',88),('Ola',80);\n",expect:"Mark|85"},
+ {id:24,st:3,lang:"sql",title:"تمرين: أقل اتنين",xp:60,task:"اعرض اسم ودرجة أقل طالبين درجة (من الأقل).",hint:"ORDER BY grade ASC LIMIT 2",starter:"CREATE TABLE students(id INTEGER PRIMARY KEY, name TEXT, grade INT);\nINSERT INTO students(name, grade) VALUES ('Mina',90),('Mark',75),('Sara',88),('Ola',80);\n",expect:"Mark|75\nOla|80"},
+ {id:25,st:3,lang:"sql",title:"تمرين: مسح الضعاف",xp:60,task:"امسح الطلاب اللي درجتهم أقل من 80، وبعدها اعرض عدد الباقيين.",hint:"DELETE FROM students WHERE grade < 80;",starter:"CREATE TABLE students(id INTEGER PRIMARY KEY, name TEXT, grade INT);\nINSERT INTO students(name, grade) VALUES ('Mina',90),('Mark',75),('Sara',88),('Ola',80);\n",expect:"3"},
+ {id:26,st:3,lang:"sql",title:"تمرين: التجميع",xp:70,task:"اعرض كل صنف ومجموع كمياته (رتّب بالصنف).",hint:"SELECT item, SUM(qty) FROM orders GROUP BY item ORDER BY item;",starter:"CREATE TABLE orders(item TEXT, qty INT);\nINSERT INTO orders VALUES ('pen',2),('pen',3),('book',1);\n",expect:"book|1\npen|5"},
+ {id:27,st:3,lang:"sql",title:"تمرين: من غير تكرار",xp:60,task:"اعرض الأصناف من غير تكرار (رتّبهم).",hint:"SELECT DISTINCT item FROM orders ORDER BY item;",starter:"CREATE TABLE orders(item TEXT, qty INT);\nINSERT INTO orders VALUES ('pen',2),('pen',3),('book',1);\n",expect:"book\npen"},
+ {id:40,st:4,lang:"web",title:"تمرين: فقرة",xp:40,task:"اعمل فقرة <code>&lt;p&gt;</code> فيها نص.",hint:"<p>مرحبا</p>",starter:"<!DOCTYPE html>\n<html>\n<body>\n  <!-- اكتب هنا -->\n</body>\n</html>",test:c=>/<p[^>]*>\s*[^<\s][^<]*<\/p>/i.test(c)},
+ {id:41,st:4,lang:"web",title:"تمرين: صورة",xp:45,task:"حط صورة <code>&lt;img&gt;</code> بـ <code>src</code> و <code>alt</code>.",hint:"<img src=\"a.png\" alt=\"وصف\">",starter:"<!DOCTYPE html>\n<html>\n<body>\n  <!-- اكتب هنا -->\n</body>\n</html>",test:c=>/<img(?=[^>]*\ssrc=)(?=[^>]*\salt=)[^>]*>/i.test(c)},
+ {id:42,st:4,lang:"web",title:"تمرين: لينك",xp:45,task:"اعمل لينك <code>&lt;a&gt;</code> بـ <code>href</code> ونص.",hint:"<a href=\"https://example.com\">لينك</a>",starter:"<!DOCTYPE html>\n<html>\n<body>\n  <!-- اكتب هنا -->\n</body>\n</html>",test:c=>/<a[^>]*\shref=[^>]*>\s*[^<\s][^<]*<\/a>/i.test(c)},
+ {id:43,st:4,lang:"web",title:"تمرين: قايمة مرقمة",xp:50,task:"اعمل قايمة مرقمة <code>&lt;ol&gt;</code> فيها 3 عناصر <code>&lt;li&gt;</code>.",hint:"<ol><li>1</li><li>2</li><li>3</li></ol>",starter:"<!DOCTYPE html>\n<html>\n<body>\n  <!-- اكتب هنا -->\n</body>\n</html>",test:c=>/<ol[\s\S]*(<li[ >][\s\S]*){3}<\/ol>/i.test(c)},
+ {id:44,st:4,lang:"web",title:"تمرين: حقل إدخال",xp:50,task:"اعمل <code>&lt;input&gt;</code> بـ <code>placeholder</code>.",hint:"<input placeholder=\"اسمك\">",starter:"<!DOCTYPE html>\n<html>\n<body>\n  <!-- اكتب هنا -->\n</body>\n</html>",test:c=>/<input[^>]*\splaceholder=/i.test(c)},
+ {id:45,st:4,lang:"web",title:"تمرين: جدول",xp:55,task:"اعمل جدول <code>&lt;table&gt;</code> فيه صف <code>&lt;tr&gt;</code> وخلية <code>&lt;td&gt;</code>.",hint:"<table><tr><td>1</td></tr></table>",starter:"<!DOCTYPE html>\n<html>\n<body>\n  <!-- اكتب هنا -->\n</body>\n</html>",test:c=>/<table[\s\S]*<tr[\s\S]*<td[\s\S]*<\/table>/i.test(c)},
+ {id:46,st:4,lang:"web",title:"تمرين: لون العنوان",xp:55,task:"اكتب CSS داخل <code>&lt;style&gt;</code> يغيّر لون <code>h1</code>.",hint:"<style>h1{color:red}</style>",starter:"<!DOCTYPE html>\n<html>\n<body>\n  <!-- اكتب هنا -->\n</body>\n</html>",test:c=>/<style[^>]*>[\s\S]*h1\s*\{[^}]*color\s*:[^}]*\}[\s\S]*<\/style>/i.test(c)},
+ {id:47,st:4,lang:"web",title:"تمرين: فورم",xp:60,task:"اعمل <code>&lt;form&gt;</code> فيه <code>&lt;input&gt;</code> وزرار <code>&lt;button&gt;</code>.",hint:"<form><input><button>ارسل</button></form>",starter:"<!DOCTYPE html>\n<html>\n<body>\n  <!-- اكتب هنا -->\n</body>\n</html>",test:c=>/<form[\s\S]*<input[\s\S]*<button[\s\S]*<\/form>/i.test(c)},
+ {id:48,st:4,lang:"web",title:"تمرين: كلاس CSS",xp:60,task:"اعمل <code>&lt;div&gt;</code> بـ <code>class</code> وعرّف الكلاس ده في CSS.",hint:"<style>.box{color:red}</style><div class=\"box\">x</div>",starter:"<!DOCTYPE html>\n<html>\n<body>\n  <!-- اكتب هنا -->\n</body>\n</html>",test:c=>/<div[^>]*\sclass=\"?'?([\w-]+)[\s\S]*\.\1\s*\{|\.([\w-]+)\s*\{[\s\S]*<div[^>]*\sclass=/i.test(c)}
+];
+const TIERS=[[0,'ناشئين ⚽'],[100,'دوري الدرجة التالتة'],[250,'دوري الدرجة التانية'],[450,'دوري الدرجة الأولى'],[700,'الدوري الممتاز 🌟'],[1000,'دوري الأبطال 🏆']];
+let G=JSON.parse(localStorage.getItem('pg_game')||'null')||{xp:0,done:{},badges:[],streak:0,last:'',best:0};
+let mission=null;
+const saveG=()=>{localStorage.setItem('pg_game',JSON.stringify(G));if(typeof syncNow==='function')syncNow()};
+const lvl=()=>Math.floor(G.xp/100)+1;
+const tier=()=>[...TIERS].reverse().find(t=>G.xp>=t[0]);
+function today(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function touchDay(){
+  const t=today();if(G.last===t)return;
+  const y=new Date();y.setDate(y.getDate()-1);const ys=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();
+  G.streak=G.last===ys?G.streak+1:1;G.last=t;G.best=Math.max(G.best,G.streak);saveG();stats();
+}
+function stats(){
+  const pct=G.xp%100;
+  $('stats').innerHTML=`<span class="chip">🔥 ${G.streak} يوم</span><span class="chip">⭐ ${G.xp} XP</span><span class="chip">مستوى ${lvl()}<span class="xpbar"><i style="width:${pct}%"></i></span></span>`;
+}
+function toast(t){const e=$('toast');e.innerHTML=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',3500)}
+const stageDone=s=>M.filter(m=>m.st===s).every(m=>G.done[m.id]);
+const stageOpen=s=>s===1||stageDone(s-1);
+const missionOpen=m=>stageOpen(m.st)&&M.filter(x=>x.st===m.st&&x.id<m.id).every(x=>G.done[x.id]);
+function openModal(h){$('mbox').className='box';$('mbox').innerHTML='<button class="close" onclick="closeModal()">✕</button>'+h;$('modal').style.display='flex'}
+function closeModal(){$('modal').style.display='none'}
+$('modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
+function showMap(){
+  let h=`<h2>🗺 خريطة التقدم</h2><div>${G.badges.length?G.badges.map(b=>'<span class="badge">'+b+'</span>').join(''):'<span class="tag">لسه معكسبتش مكافآت. خلّص مرحلة تاخد شارة + 50 XP.</span>'}</div>`;
+  for(const S of STAGES){
+    const open=stageOpen(S.id);const pre=false;
+    h+=`<div class="stage ${open?'':'lock'}"><h3>${open&&!pre?S.icon:'🔒'} ${S.name} ${stageDone(S.id)?'✅':''}</h3><div class="nodes">`;
+    for(const m of M.filter(x=>x.st===S.id)){
+      const mo=missionOpen(m),dn=G.done[m.id];
+      if(isPrem(m)&&!isPremium&&mo){h+=`<button class="node lock" style="cursor:pointer;opacity:1" onclick="startMission(${m.id})"><span class="n">👑</span>${m.title}<br>+${m.xp} XP</button>`;continue}
+      h+=`<button class="node ${dn?'done':mo?'cur':'lock'}" ${mo||dn?`onclick="startMission(${m.id})"`:'disabled'}><span class="n">${dn?'✅':mo?'🎯':'🔒'}</span>${m.title}<br>+${m.xp} XP</button>`;
+    }
+    h+='</div></div>';
+  }
+  openModal(h);
+}
+$('bmap').onclick=showMap;
+function showLeague(){
+  const wk=Math.floor(Date.now()/604800000),dw=(new Date().getDay()+1)%7;
+  const bots=[['نسور الكود',520],['أسود الجافا',380],['فريق البايثون',260],['صقور الـ CSS',160],['ذئاب الـ SQL',80]].map((b,i)=>[b[0],b[1]+((wk*(i+3))%40)+dw*6,0]);
+  const all=[...bots,['أنت 🧑‍💻',G.xp,1]].sort((a,b)=>b[1]-a[1]);
+  const t=tier();const nxt=TIERS.find(x=>x[0]>G.xp);
+  let h=`<h2>🏆 الدوري</h2><p>دوريك الحالي: <b>${t[1]}</b>${nxt?` — فاضل ${nxt[0]-G.xp} XP على <b>${nxt[1]}</b>`:' — انت في القمة!'}</p><p>🔥 الستريك: ${G.streak} يوم (أفضل: ${G.best}). شغّل أو خلّص مهمة كل يوم عشان متكسرش السلسلة.</p>
+  <table class="lg"><tr><th>#</th><th>الفريق</th><th>XP</th></tr>`;
+  all.forEach((r,i)=>h+=`<tr class="${r[2]?'me':''}"><td>${i+1}</td><td>${r[0]}</td><td>${r[1]}</td></tr>`);
+  h+='</table><p class="tag">باقي الفرق منافسين افتراضيين بيتحركوا كل أسبوع، مش لاعبين حقيقيين.</p>';
+  openModal(h);
+}
+$('bleague').onclick=showLeague;
+function startMission(id){
+  store();mission=M.find(m=>m.id===id);cur=mission.lang;closeModal();load();
+}
+function showMission(){
+  const el=$('mission');
+  if(!mission){el.style.display='none';return}
+  el.style.display='flex';
+  el.innerHTML=`<div class="m">🎯 <b>مهمة ${mission.id}: ${mission.title}</b> (+${mission.xp} XP)<br>${mission.task}</div><button class="btn" id="hint">💭 تلميح</button><button id="check">✔ تحقق</button><button class="btn" id="mexit">خروج</button>`;
+  $('check').onclick=checkMission;$('mexit').onclick=()=>{store();mission=null;load()};
+  $('hint').onclick=()=>{const ex=$('expl');ex.className='info';ex.style.display='block';ex.innerHTML='💭 <b>تلميح</b> (حاول لوحدك الأول):<pre style="direction:ltr;text-align:left;margin:6px 0">'+esc(mission.hint)+'</pre>'};
+}
+const norm=s=>s.split('\n').map(l=>l.trim()).filter(Boolean).join('\n');
+async function checkMission(){
+  const m=mission;if(!m)return;
+  let results=null;
+  if(m.tests){
+    const orig=$('code').value,py=m.lang==='py';
+    $('code').value=orig+'\n'+m.tests.map(t=>py?`print("§§"+str(${t[0]}))`:`console.log("§§"+(${t[0]}))`).join('\n');
+    await run();lastOut=lastOut||'';
+    const got=lastOut.split('\n').filter(l=>l.startsWith('§§')).map(l=>l.slice(2));
+    $('code').value=orig;store();gutter();
+    $('out').textContent=lastOut.split('\n').filter(l=>!l.startsWith('§§')).join('\n');
+    results=m.tests.map((t,i)=>[t[0],t[1],got[i]===undefined?'(مفيش نتيجة)':got[i]]);
+  }else await run();
+  const ex=$('expl');
+  if(hadErr)return;
+  const pass=results?results.every(r=>r[1]===r[2]):m.test?m.test($('code').value):norm(lastOut)===norm(m.expect);
+  if(!pass&&results){
+    ex.className='';ex.style.display='block';
+    ex.innerHTML='<b>🤔 مش كل الاختبارات نجحت:</b><ul style="padding-inline-start:18px">'+results.map(r=>`<li style="direction:ltr;text-align:left">${r[1]===r[2]?'✅':'❌'} <code>${esc(r[0])}</code> → المطلوب <code>${esc(r[1])}</code>، طلع <code>${esc(r[2])}</code></li>`).join('')+'</ul>';
+    return;
+  }
+  if(!pass){
+    ex.className='';ex.style.display='block';
+    ex.innerHTML='<b>🤔 قربت، بس النتيجة مش زي المطلوب.</b><br>'+(m.expect?`المطلوب يطبع بالظبط:<pre style="direction:ltr;text-align:left;margin:6px 0">${esc(m.expect)}</pre>وانت طبعت:<pre style="direction:ltr;text-align:left;margin:6px 0">${esc(norm(lastOut))||'(مفيش حاجة)'}</pre>`:'راجع نص المهمة وجرّب تاني.');
+    return;
+  }
+  let msg='';
+  if(!G.done[m.id]){
+    G.done[m.id]=1;G.xp+=m.xp;msg=`🎉 مهمة اتحلّت! +${m.xp} XP`;
+    const S=STAGES.find(s=>s.id===m.st);
+    if(stageDone(S.id)){G.xp+=50;G.badges.push(S.badge);msg+=`<br>🏅 خلّصت ${S.name}! شارة: ${S.badge} (+50 XP)`;if(S.id<4)msg+='<br>🔓 المرحلة الجاية اتفتحت'}
+    const before=lvl();touchDay();saveG();stats();
+  }else msg='✅ صح! (خدت الـ XP قبل كده)';
+  ok(msg);toast(msg);
+  const nx=M.find(x=>!G.done[x.id]&&missionOpen(x)&&(!isPrem(x)||isPremium));
+  if(nx){const b=document.createElement('button');b.className='btn';b.textContent='المهمة الجاية ▶';b.style.marginTop='8px';b.onclick=()=>startMission(nx.id);$('expl').appendChild(document.createElement('br'));$('expl').appendChild(b)}
+}
+
+/* ---------- حساب (Supabase) - اختياري ---------- */
+const SUPABASE_URL='https://jsfpzjbghnwxapgrgwnw.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_O3tXmJu03JHNxwAP71SZQA_6Q_nwb2m'; // publishable key: آمن يتحط في الكود
+let sb=null,user=null,isPremium=false,syncT=null;
+async function initAuth(){
+  if(!SUPABASE_URL||!SUPABASE_ANON_KEY)return;
+  try{
+    await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2');
+    sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+    const {data}=await sb.auth.getSession();
+    await onSession(data.session);
+    sb.auth.onAuthStateChange((_e,ses)=>onSession(ses));
+  }catch(e){sb=null}
+}
+async function onSession(ses){
+  user=ses?ses.user:null;$('bauth').textContent=user?'👤 '+(user.email||'حسابي').split('@')[0]:'👤 دخول';
+  if(!user){isPremium=false;return}
+  const {data:row}=await sb.from('profiles').select('data').eq('user_id',user.id).maybeSingle();
+  if(row&&row.data&&row.data.game){
+    const r=row.data;
+    if((r.game.xp||0)>=G.xp){G=r.game;saveG()}
+    Object.assign(saved,r.code||{},saved);localStorage.setItem('pg_code',JSON.stringify(saved));
+  }
+  const {data:pr}=await sb.from('premium').select('until').eq('user_id',user.id).maybeSingle();
+  isPremium=!!(pr&&new Date(pr.until)>new Date());
+  stats();load();syncNow();
+}
+function syncNow(){
+  if(!sb||!user)return;clearTimeout(syncT);
+  syncT=setTimeout(()=>sb.from('profiles').upsert({user_id:user.id,data:{game:G,code:saved}}),1500);
+}
+const _sg=saveG;
+function authMsg(m){
+  const T=[[/Invalid login credentials/i,'الإيميل أو الباسورد غلط.'],[/Email not confirmed/i,'لازم تأكد الإيميل الأول. شوف رسالة التأكيد (وشوف Spam).'],[/already registered|already been registered/i,'الإيميل ده مسجّل قبل كده. جرّب «دخول».'],[/at least 6|Password should be/i,'الباسورد لازم يبقى 6 حروف على الأقل.'],[/rate limit|too many/i,'محاولات كتير. استنى شوية وجرّب تاني.'],[/valid email|invalid format/i,'اكتب إيميل صحيح.']];
+  for(const [r,t] of T)if(r.test(m))return t;return 'حصل خطأ: '+m}
+function showAuth(){
+  if(user){openModal(`<h2>👤 ${esc(user.email)}</h2><p>تقدمك وكودك بيتحفظوا على حسابك تلقائيًا.</p><p>الاشتراك المميز: <b>${isPremium?'مفعّل ✅':'مش مفعّل'}</b></p><button class="btn" id="lo">تسجيل خروج</button>`);$('lo').onclick=async()=>{await sb.auth.signOut();closeModal()};return}
+  openModal(`<div class="auth"><div class="aside"><div><div class="crest">{ }</div><h3>كودلي</h3><p>حساب واحد يحفظ كل حاجة: تقدمك، أكوادك، واشتراكك المميز.</p></div><ul><li>ابدأ من أي جهاز وكمّل من حيث وقفت</li><li>XP وشارات ودوري باسمك</li><li>اشتراك مميز يتفعّل على حسابك</li></ul></div>
+  <form class="af" id="af" autocomplete="on"><div class="tabs"><button type="button" class="on" id="tl">دخول</button><button type="button" id="ts">حساب جديد</button></div>
+  <div class="fl"><input id="em" type="email" placeholder=" " autocomplete="email" required><label for="em">الإيميل</label></div>
+  <div class="fl"><input id="pw" type="password" placeholder=" " minlength="6" autocomplete="current-password" required><label for="pw">الباسورد</label><button type="button" class="eye" id="eye" aria-label="إظهار">👁</button></div>
+  <button class="goBtn" id="go" type="submit">دخول</button><p class="am" id="am"></p><p class="fine">بتسجّل عشان تحفظ تقدمك. مفيش رسايل مزعجة.</p></form></div>`);
+  $('mbox').classList.add('authbox');
+  let mode='li';
+  const setM=m=>{mode=m;$('tl').classList.toggle('on',m==='li');$('ts').classList.toggle('on',m==='su');$('go').textContent=m==='li'?'دخول':'إنشاء الحساب';$('pw').autocomplete=m==='li'?'current-password':'new-password'};
+  $('tl').onclick=()=>setM('li');$('ts').onclick=()=>setM('su');
+  $('eye').onclick=()=>{const p=$('pw');p.type=p.type==='password'?'text':'password'};
+  $('af').onsubmit=async e=>{e.preventDefault();
+    if(!sb){$('am').textContent='تسجيل الدخول هيتفعّل قريبًا. دلوقتي تقدمك محفوظ على جهازك.';return}
+    $('go').disabled=true;
+    const {error}=await sb.auth[mode==='li'?'signInWithPassword':'signUp']({email:$('em').value.trim(),password:$('pw').value});
+    $('go').disabled=false;
+    $('am').textContent=error?authMsg(error.message):(mode==='su'?'اتعمل الحساب. لو طلب تأكيد، شوف الإيميل.':'');
+    if(!error&&mode==='li')closeModal()};
+}
+$('bauth').onclick=showAuth;
+
+/* ---------- القائمة الجانبية + المميز ---------- */
+const PLANS={month:{name:'شهري',egp:30,days:30},year:{name:'سنوي',egp:200,days:365}},INSTAPAY='01515239699';
+let plan='year';
+const FREE_PER_LANG=10;
+const isPrem=m=>M.filter(x=>x.lang===m.lang&&x.id<=m.id).length>FREE_PER_LANG;
+function drawer(o){$('drawer').classList.toggle('open',o)}
+$('burger').onclick=()=>drawer(true);$('dclose').onclick=()=>drawer(false);$('dback').onclick=()=>drawer(false);
+['bmap','bleague','bexp','bauth','bsub','bsave','bstat'].forEach(id=>$(id).addEventListener('click',()=>drawer(false)));
+function paywall(why){
+  const card=k=>`<button type="button" class="plan ${plan===k?'on':''}" data-p="${k}"><b>${PLANS[k].name}</b><span class="pr">${PLANS[k].egp} جنيه</span><span class="tag">${k==='year'?'وفّر 160 جنيه (بدل 360)':'30 يوم'}</span></button>`;
+  openModal(`<h2>👑 الاشتراك المميز</h2>${why?'<p>'+why+'</p>':''}
+  <p>المجاني: المحرر وكل اللغات وشرح الأخطاء الأساسي وأول 10 تمارين في كل لغة وحفظ 3 أكواد.<br>المميز 👑: باقي التمارين، شرح الكود سطر بسطر، حفظ كودك بلا حد، وإحصائيات تقدمك.</p>
+  <div class="plans">${card('month')}${card('year')}</div>
+  <div class="pay" id="paybox"></div>
+  <p><button class="btn" id="ipaid" style="border-color:var(--warn)">✅ دفعت</button></p><p id="pmsg" class="tag"></p>`);
+  const draw=()=>{document.querySelectorAll('.plan').forEach(e=>e.classList.toggle('on',e.dataset.p===plan));
+    $('paybox').innerHTML=`1) حوّل <b>${PLANS[plan].egp} جنيه</b> (${PLANS[plan].name}) عبر <b>إنستا باي</b> على الرقم: <b style="direction:ltr;unicode-bidi:embed">${INSTAPAY}</b><br>2) سجّل دخول بحسابك هنا<br>3) دوس «دفعت» وهنفعّل حسابك ${PLANS[plan].days} يوم بعد ما نشوف التحويل<br><span class="tag">التفعيل يدوي، ممكن ياخد وقت. حسابك الحالي: ${isPremium?'مميز ✅':'مجاني'}</span>`};
+  document.querySelectorAll('.plan').forEach(e=>e.onclick=()=>{plan=e.dataset.p;draw()});draw();
+  $('ipaid').onclick=async()=>{
+    if(!sb){$('pmsg').textContent='تسجيل الدخول لسه متفعّلش في الموقع، كلّم المطوّر على واتساب 01551454381.';return}
+    if(!user){closeModal();showAuth();return}
+    const {error}=await sb.from('payment_requests').insert({user_id:user.id,email:user.email,plan:plan});
+    $('pmsg').textContent=error?'حصل خطأ: '+error.message:'وصل طلبك ('+PLANS[plan].name+'). هنفعّل حسابك بعد التأكد من التحويل.';
+  };
+}
+$('bsub').onclick=()=>paywall('');
+const SAVEKEY='pg_saves';
+const getSaves=()=>JSON.parse(localStorage.getItem(SAVEKEY)||'[]');
+function showSaves(){
+  const sv=getSaves(),lim=isPremium?Infinity:3;
+  let h=`<h2>💾 حفظاتي</h2><p class="tag">${sv.length}${isPremium?'':' / 3'} محفوظ${isPremium?' (بلا حد 👑)':''}</p>`;
+  h+=sv.map((x,i)=>`<div class="stage" style="display:flex;gap:8px;align-items:center"><span style="flex:1">${esc(x.name)} <span class="tag">(${LANGS[x.lang]?LANGS[x.lang].name:x.lang})</span></span><button class="btn" onclick="loadSave(${i})">فتح</button><button class="btn" onclick="delSave(${i})">🗑</button></div>`).join('')||'<p class="tag">لسه مفيش حاجة محفوظة.</p>';
+  h+='<p><input id="sn" placeholder="اسم الحفظة" style="padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--txt)"> <button class="btn" id="sgo">حفظ الكود الحالي</button></p><p id="sm" class="tag"></p>';
+  openModal(h);
+  $('sgo').onclick=()=>{
+    if(sv.length>=lim){closeModal();paywall('وصلت لحد الحفظ المجاني (3). 👑 المميز بلا حد.');return}
+    const n=$('sn').value.trim()||'حفظة '+(sv.length+1);sv.push({name:n,lang:cur,code:$('code').value});
+    localStorage.setItem(SAVEKEY,JSON.stringify(sv));showSaves();};
+}
+function loadSave(i){const x=getSaves()[i];if(!x)return;mission=null;cur=x.lang;load();$('code').value=x.code;gutter();store();closeModal()}
+function delSave(i){const sv=getSaves();sv.splice(i,1);localStorage.setItem(SAVEKEY,JSON.stringify(sv));showSaves()}
+$('bsave').onclick=showSaves;
+$('bstat').onclick=()=>{
+  if(!isPremium){paywall('الإحصائيات ميزة مميزة 👑');return}
+  const by=l=>{const a=M.filter(m=>m.lang===l);return a.filter(m=>G.done[m.id]).length+' / '+a.length};
+  openModal(`<h2>📊 إحصائياتي</h2><table class="lg"><tr><th>اللغة</th><th>تمارين اتحلّت</th></tr>${Object.keys(LANGS).map(l=>`<tr><td>${LANGS[l].name}</td><td>${by(l)}</td></tr>`).join('')}</table><p>⭐ ${G.xp} XP · مستوى ${lvl()} · 🔥 ستريك ${G.streak} (أفضل ${G.best}) · شارات ${G.badges.length}</p>`);
+};
+const _stats=stats;
+stats=function(){_stats();const d=$('dstat');if(d)d.innerHTML=(isPremium?'👑 حسابك مميز':'حسابك مجاني')+' · '+G.xp+' XP';if(isPremium&&$('stats'))$('stats').insertAdjacentHTML('beforeend','<span class="chip">👑</span>')};
+const _sm=startMission;
+startMission=function(id){const m=M.find(x=>x.id===id);if(isPrem(m)&&!isPremium){closeModal();paywall('المهمة دي مميزة 👑');return}_sm(id)};
+const _ec=explainCode;
+explainCode=function(){if(!isPremium){paywall('شرح الكود سطر بسطر ميزة مميزة 👑');return}_ec()};
+$('bexp').onclick=explainCode;
+stats();load();initAuth();
+(function(){const q=new URLSearchParams(location.search),l=q.get('lang'),mi=+q.get('mission');
+ if(mi&&M.find(m=>m.id===mi)){setTimeout(()=>startMission(mi),0)}
+ else if(l&&LANGS[l]){cur=l;load()}})();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){/* اختياري: ممكن تضيف service worker بعدين */}
+</script>
+<footer class="dev"><span>Developer <b style="color:var(--txt)">Beshoy Hosny</b></span><span>Mobile <a href="tel:+201551454381">01551454381</a></span><span>Email <a href="mailto:beshoyhosny83@gmail.com">beshoyhosny83@gmail.com</a></span></footer>
+<script>/* PWA installability: registers a pass-through service worker */if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}</script></body>
+</html>
