@@ -8,7 +8,7 @@ Live: https://code-playground-khaki.vercel.app
 
 The project was built on 29 November 2026 and has been live at the URL above since that night. It was not in a git repository: it was deployed to Vercel as uploaded files.
 
-This repository was created on 19 December 2026, before the event kickoff, to record the starting point. The first commit contains the files exactly as they are served by the live site, byte for byte:
+This repository was created on 19 December 2026, before the event kickoff, to record the starting point. **The initial commit represents the state of the project as of 19 December 2026**; the site files are unchanged since the 29 November 2026 deployment. The first commit contains the files exactly as they are served by the live site, byte for byte:
 
 ```
 cbe09e351e5422987f649c6d916d2254c26bb612458d2cd1a12d8ae15e6a978a  index.html
@@ -19,6 +19,19 @@ aca3ddc28760186e199ac7af0c8875b5e48a85dc7b01cbed3add7c6c3dd6e21f  robots.txt
 ```
 
 No work was added to the project between that deployment and the kickoff; everything in this repository dated after kickoff was written during the event week.
+
+## What Codely could already do at this starting point
+
+So a judge can compare it with what changes during the event week:
+
+- Four tracks in Arabic, right to left: HTML/CSS/JS, JavaScript, Python and SQL, with a live output panel.
+- Real execution in the browser: an iframe for web pages, Pyodide for Python, sql.js for SQL, with Arabic error explanations and the failing line marked.
+- 48 graded exercises, 12 per track, with starter code, a hint and hidden tests. No lesson text: the learner gets a task and a hint, not an explanation of the concept.
+- Accounts by email and password (Supabase), progress saved locally and synced to the account.
+- XP, levels, day streaks, four stages with badges, and football-style league tiers.
+- Premium at 30 EGP a month or 200 a year by InstaPay, with manual approval: the site writes a request row and Beshoy approves it by editing the database by hand. It gates 2 exercises per track, so the paid tier currently sells almost nothing.
+- A web app manifest and an installable PWA, but the service worker is a pass-through, so installing gives no offline use. Python downloads 12.5 MB from a CDN on its first run.
+- 53 indexable pages (home, four tracks, one per exercise) in a sitemap, all returning 200, verified in Google Search Console.
 
 ## How it runs
 
