@@ -34,6 +34,8 @@ Starting point: the site as it was live on 29 November 2026.
 
 - The four footer links to the exercise pages were root-absolute and 404'd whenever the site was not at a domain root.
 - The developer logo in the header was root-absolute too, and left a broken image in the same situation.
+- The header asked phones for a smaller logo file that did not exist, so every phone showed a broken image next to the title. The file exists now.
+- On a phone the page squeezed the editor and the result into whatever was left over: about four lines of code visible on a 320px screen. The page scrolls now and both panels stay tall enough to use.
 - The 52 static SEO pages used root-absolute links and Google Fonts; they are relative now and use the site's own fonts.
 - The premium flow told a buyer "we will activate you after we check the transfer" and then gave no sign of life. It now watches and unlocks.
 
