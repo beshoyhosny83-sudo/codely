@@ -1,5 +1,5 @@
 /* Codely service worker: real offline for the app shell, the fonts and any runtime the learner has used. */
-const V = 'codely-v4';
+const V = 'codely-v5';
 const CORE = [
   "./",
   "index.html",
@@ -45,7 +45,7 @@ self.addEventListener('fetch', (e) => {
   if (req.mode === 'navigate') {
     e.respondWith((async () => {
       try {
-        const fresh = await fetch(req);
+        const fresh = await fetch(req, {cache: 'no-store'});
         const c = await caches.open(V);
         c.put('index.html', fresh.clone());
         return fresh;
