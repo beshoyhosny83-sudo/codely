@@ -4,6 +4,8 @@ const CORE = [
   "./",
   "index.html",
   "manifest.webmanifest",
+  "logo/signature-header-gold.svg",
+  "logo/mark-gold.svg",
   "pwa/apple-touch-icon.png",
   "pwa/icon-192.png",
   "pwa/icon-512.png",
