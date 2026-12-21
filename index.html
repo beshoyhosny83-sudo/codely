@@ -444,7 +444,13 @@ async function warmPy(){
   }
   try{
     const sw=navigator.serviceWorker&&navigator.serviceWorker.controller;
-    if(sw)sw.postMessage({type:'cache',urls:Object.keys(PY_FILES).map(f=>base+f)});
+    if(sw){
+      const urls=Object.keys(PY_FILES).map(f=>base+f);
+      const ch=new MessageChannel();
+      const done=new Promise(r=>{ch.port1.onmessage=()=>r(true);setTimeout(()=>r(false),20000)});
+      sw.postMessage({type:'cache',urls:urls},[ch.port2]);
+      if(await done)$('status').textContent='✅ Python اتخزن على الجهاز — هيشتغل من غير نت';
+    }
   }catch(e){}
 }
 function getPy(){
