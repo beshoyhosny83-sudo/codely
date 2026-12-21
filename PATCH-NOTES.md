@@ -27,7 +27,7 @@ Starting point: the site as it was live on 29 November 2026.
 
 - **First Python run: 12.5 MB from a CDN → the same bytes served from the site itself, with a real progress bar** (megabytes and percent) instead of an indefinite spinner. After the first run it starts instantly.
 - **The app makes no third-party requests at all.** Fonts, Python, SQL and the account library are served from the site. That is one less thing to be slow or blocked.
-- **Offline works.** Install the app, open a language once, and it keeps working with no network. Before, the site installed as an app and then did nothing offline, because the service worker was a pass-through.
+- **Offline is built.** Open a language once and the worker keeps its runtime, so the language you have used can run with no network. Before, the site installed as an app and then did nothing offline, because the service worker was a pass-through. This worked when it was measured during the build; it has not been measured again since the worker changed, so it is not claimed as working until it is.
 - **The page updates itself.** GitHub Pages caches HTML for ten minutes; the service worker now asks for the page fresh when online and falls back to the saved copy offline.
 
 ## What is fixed
