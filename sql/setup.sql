@@ -36,9 +36,11 @@ create table if not exists classes (
 create table if not exists class_members (
   class_id uuid references classes(id) on delete cascade,
   student_id uuid references auth.users(id) on delete cascade,
+  display_name text,
   joined_at timestamptz default now(),
   primary key (class_id, student_id)
 );
+alter table class_members add column if not exists display_name text;
 
 alter table classes enable row level security;
 alter table class_members enable row level security;
@@ -53,15 +55,21 @@ create policy members_read on class_members for select
          or exists (select 1 from classes c where c.id = class_id and c.teacher_id = auth.uid()));
 
 -- a student joins by code without being able to list classes
-create or replace function join_class(p_code text) returns uuid
+create or replace function join_class(p_code text, p_name text default null) returns uuid
 language plpgsql security definer as $$
 declare cid uuid;
 begin
   select id into cid from classes where code = upper(trim(p_code));
   if cid is null then raise exception 'no such class'; end if;
-  insert into class_members(class_id, student_id) values (cid, auth.uid()) on conflict do nothing;
+  insert into class_members(class_id, student_id, display_name)
+    values (cid, auth.uid(), nullif(trim(p_name), ''))
+    on conflict (class_id, student_id) do update set display_name = coalesce(excluded.display_name, class_members.display_name);
   return cid;
 end $$;
+
+drop policy if exists classes_member_read on classes;
+create policy classes_member_read on classes for select
+  using (exists (select 1 from class_members m where m.class_id = id and m.student_id = auth.uid()));
 
 -- the teacher reads the progress of their own students
 drop policy if exists profiles_teacher_read on profiles;

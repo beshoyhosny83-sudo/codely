@@ -219,6 +219,7 @@ main{gap:12px;padding:12px;background:transparent}
   <button class="btn" id="bexp">💡 اشرح الكود <span class="crown">👑</span></button>
   <button class="btn" id="bsave">💾 حفظاتي <span class="pm">3 مجاني · بلا حد 👑</span></button>
   <button class="btn" id="bstat">📊 إحصائياتي <span class="crown">👑</span></button>
+  <button class="btn" id="bclass">🏫 فصلي</button>
   <button class="btn" id="bauth">👤 دخول / حسابي</button>
   <button class="btn" id="bsub">👑 الاشتراك المميز</button>
   <p class="tag" id="dstat"></p></nav><div id="dback"></div>
@@ -834,6 +835,63 @@ async function showAdmin(){
   });
 }
 
+
+/* ---------- الفصل: المدرس بيعمل كود، الطالب بينضم --- */
+function rndCode(){const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<6;i++)s+=a[Math.floor(Math.random()*a.length)];return s}
+async function showClass(){
+  if(!sb){openModal('<h2>🏫 فصلي</h2><p>الحسابات لسه مش متفعّلة.</p>');return}
+  if(!user){openModal('<h2>🏫 فصلي</h2><p>سجّل دخول الأول.</p><p><button class="btn" onclick="closeModal();showAuth()">دخول</button></p>');return}
+  openModal('<h2>🏫 فصلي</h2><p class="tag">بتحمّل…</p>');
+  const {data:own,error:oe}=await sb.from('classes').select('id,code,name').limit(1);
+  if(oe){openModal('<h2>🏫 فصلي</h2><p>محتاج سكربت الإعداد مرة واحدة في Supabase (sql/setup.sql).</p><pre style="direction:ltr;text-align:left;white-space:pre-wrap">'+esc(oe.message)+'</pre>');return}
+  if(own&&own.length)return teacherView(own[0]);
+  const {data:mem,error:me}=await sb.from('class_members').select('class_id,classes(name,code)').eq('student_id',user.id).limit(1);
+  if(!me&&mem&&mem.length){
+    const c=mem[0].classes||{};
+    openModal('<h2>🏫 فصلي</h2><p>انت في فصل <b>'+esc(c.name||'')+'</b> <span class="tag">('+esc(c.code||'')+')</span></p><p class="tag">تقدّمك في التمارين بيظهر للمدرس.</p><p><button class="btn" onclick="closeModal()">تمام</button></p>');
+    return;
+  }
+  openModal('<h2>🏫 فصلي</h2><p>المدرس بيديك كود من 6 حروف، تكتبه هنا وتدخل الفصل.</p>'+
+    '<p><input id="cname" placeholder="اسمك" style="padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--txt);width:150px"> '+
+    '<input id="ccode" placeholder="الكود" style="padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--txt);width:110px;direction:ltr"> '+
+    '<button class="btn" id="cjoin">انضم</button></p><p id="cmsg" class="tag"></p>'+
+    '<p class="tag" style="border-top:1px solid var(--line);padding-top:10px">انت مدرس؟ <button class="btn" id="cmake">اعمل فصل جديد</button></p>');
+  $('cjoin').onclick=async()=>{
+    const code=($('ccode').value||'').trim().toUpperCase(),name=($('cname').value||'').trim();
+    if(!code){$('cmsg').textContent='اكتب الكود.';return}
+    const {error}=await sb.rpc('join_class',{p_code:code,p_name:name});
+    $('cmsg').textContent=error?('مش عارف أضمك: '+error.message):'اتضميت ✅ اسأل مدرسك يفتح اللوحة.';
+    if(!error)setTimeout(()=>closeModal(),1200);
+  };
+  $('cmake').onclick=async()=>{
+    const name=prompt('اسم الفصل؟','فصل البرمجة');
+    if(!name)return;
+    const code=rndCode();
+    const {error}=await sb.from('classes').insert({code:code,name:name,teacher_id:user.id});
+    if(error){$('cmsg').textContent='حصل خطأ: '+error.message;return}
+    closeModal();showClass();
+  };
+}
+async function teacherView(cls){
+  const {data:rows,error}=await sb.from('class_members').select('student_id,display_name,joined_at').eq('class_id',cls.id);
+  let h='<h2>🏫 '+esc(cls.name||'فصلي')+'</h2>';
+  h+='<p>كود الفصل: <b style="direction:ltr;display:inline-block;font-family:JetBrains Mono,monospace;font-size:20px">'+esc(cls.code)+'</b> <button class="btn" id="ccopy">نسخ</button></p>';
+  if(error){h+='<p>'+esc(error.message)+'</p>';openModal(h);return}
+  if(!rows||!rows.length){h+='<p class="tag">مفيش طلاب لسه. ابعت الكود لأصحابك.</p>';openModal(h);$('ccopy').onclick=()=>navigator.clipboard.writeText(cls.code);return}
+  const ids=rows.map(r=>r.student_id);
+  const {data:profs}=await sb.from('profiles').select('user_id,data').in('user_id',ids);
+  const byId={};(profs||[]).forEach(p=>byId[p.user_id]=p.data&&p.data.game?p.data.game:null);
+  h+='<p class="tag">'+rows.length+' طالب</p><table style="width:100%;font-size:13px"><tr><th>الطالب</th><th>XP</th><th>تمارين خلصها</th></tr>';
+  rows.forEach(r=>{
+    const g=byId[r.student_id];
+    const xp=g?(g.xp||0):0, done=g?Object.keys(g.done||{}).length:0;
+    h+='<tr><td>'+esc(r.display_name||'طالب')+'</td><td>'+xp+'</td><td>'+done+'</td></tr>';
+  });
+  h+='</table><p class="tag">بيانات حقيقية من حساباتهم، مش أرقام من عندنا.</p>';
+  openModal(h);
+  $('ccopy').onclick=()=>{navigator.clipboard.writeText(cls.code);toast('اتنسخ')};
+}
+
 async function onSession(ses){
   user=ses?ses.user:null;$('bauth').textContent=user?'👤 '+(user.email||'حسابي').split('@')[0]:'👤 دخول';
   if(!user){isPremium=false;return}
@@ -886,7 +944,7 @@ let DEMO=localStorage.getItem('pg_demo')==='1';
 const isPrem=m=>!DEMO&&M.filter(x=>x.lang===m.lang&&x.id<=m.id).length>FREE_PER_LANG;
 function drawer(o){$('drawer').classList.toggle('open',o)}
 $('burger').onclick=()=>drawer(true);$('dclose').onclick=()=>drawer(false);$('dback').onclick=()=>drawer(false);
-['bmap','bleague','bexp','bauth','bsub','bsave','bstat'].forEach(id=>$(id).addEventListener('click',()=>drawer(false)));
+['bmap','bleague','bexp','bauth','bsub','bsave','bstat','bclass'].forEach(id=>$(id).addEventListener('click',()=>drawer(false)));
 function paywall(why){
   const card=k=>`<button type="button" class="plan ${plan===k?'on':''}" data-p="${k}"><b>${PLANS[k].name}</b><span class="pr">${PLANS[k].egp} جنيه</span><span class="tag">${k==='year'?'وفّر 160 جنيه (بدل 360)':'30 يوم'}</span></button>`;
   openModal(`<h2>👑 الاشتراك المميز</h2>${why?'<p>'+why+'</p>':''}
@@ -946,6 +1004,7 @@ function showSaves(){
 function loadSave(i){const x=getSaves()[i];if(!x)return;mission=null;cur=x.lang;load();$('code').value=x.code;gutter();store();closeModal()}
 function delSave(i){const sv=getSaves();sv.splice(i,1);localStorage.setItem(SAVEKEY,JSON.stringify(sv));showSaves()}
 $('bsave').onclick=showSaves;
+$('bclass').onclick=()=>{drawer(false);showClass()};
 $('bstat').onclick=()=>{
   if(!isPremium){paywall('الإحصائيات ميزة مميزة 👑');return}
   const by=l=>{const a=M.filter(m=>m.lang===l);return a.filter(m=>G.done[m.id]).length+' / '+a.length};
