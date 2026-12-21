@@ -18,6 +18,8 @@ b0f2706034e32802185b93be199f7c3f524ae099994f7d99a6894d0fbe74e35c  sitemap.xml
 aca3ddc28760186e199ac7af0c8875b5e48a85dc7b01cbed3add7c6c3dd6e21f  robots.txt
 ```
 
+The same deployment's PWA icons (`pwa/`) and its 52 static SEO pages (`html/`, `javascript/`, `python/`, `sql/`, `exercise/`) were copied from the live site into this commit as well, so the repository is the whole site and not just its root files.
+
 No work was added to the project between that deployment and the kickoff; everything in this repository dated after kickoff was written during the event week.
 
 ## What Codely could already do at this starting point
