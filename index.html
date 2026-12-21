@@ -707,7 +707,7 @@ function stats(){
 function toast(t){const e=$('toast');e.innerHTML=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',3500)}
 const stageDone=s=>M.filter(m=>m.st===s).every(m=>G.done[m.id]);
 const stageOpen=s=>true; /* كل مسار مفتوح من الأول؛ الترتيب جوه كل مسار */
-const missionOpen=m=>stageOpen(m.st)&&M.filter(x=>x.st===m.st&&x.id<m.id).every(x=>G.done[x.id]);
+const missionOpen=m=>DEMO||(stageOpen(m.st)&&M.filter(x=>x.st===m.st&&x.id<m.id).every(x=>G.done[x.id]));
 function openModal(h){$('mbox').className='box';$('mbox').innerHTML='<button class="close" onclick="closeModal()">✕</button>'+h;$('modal').style.display='flex'}
 function closeModal(){$('modal').style.display='none'}
 $('modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
