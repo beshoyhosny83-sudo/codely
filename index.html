@@ -24,10 +24,18 @@
 <meta name="twitter:title" content="كودلي: تعلّم البرمجة بالعربي">
 <meta name="twitter:description" content="Run JavaScript, Python, SQL and HTML online with Arabic error explanations and a game-style learning map.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"كودلي | Codely","applicationCategory":"EducationalApplication","operatingSystem":"Any","inLanguage":["ar","en"],"url":"https://code-playground-khaki.vercel.app/","description":"Free in-browser code playground for JavaScript, Python, SQL and HTML with Arabic error explanations, missions and levels.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Beshoy Hosny"}}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+<style>
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(vendor/fonts/JetBrainsMono-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(vendor/fonts/JetBrainsMono-500-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Tajawal';font-style:normal;font-weight:400;font-display:swap;src:url(vendor/fonts/Tajawal-400-arabic.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;}
+@font-face{font-family:'Tajawal';font-style:normal;font-weight:400;font-display:swap;src:url(vendor/fonts/Tajawal-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Tajawal';font-style:normal;font-weight:500;font-display:swap;src:url(vendor/fonts/Tajawal-500-arabic.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;}
+@font-face{font-family:'Tajawal';font-style:normal;font-weight:500;font-display:swap;src:url(vendor/fonts/Tajawal-500-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Tajawal';font-style:normal;font-weight:700;font-display:swap;src:url(vendor/fonts/Tajawal-700-arabic.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;}
+@font-face{font-family:'Tajawal';font-style:normal;font-weight:700;font-display:swap;src:url(vendor/fonts/Tajawal-700-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Tajawal';font-style:normal;font-weight:800;font-display:swap;src:url(vendor/fonts/Tajawal-800-arabic.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;}
+@font-face{font-family:'Tajawal';font-style:normal;font-weight:800;font-display:swap;src:url(vendor/fonts/Tajawal-800-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+</style>
 <style>
 :root{--bg:#0f1220;--panel:#171b2e;--line:#262b45;--txt:#e7e9f5;--mut:#8a90b3;--acc:#6c8cff;--ok:#3ddc97;--err:#ff6b6b;--warn:#ffc857}
 *{box-sizing:border-box}
@@ -188,7 +196,7 @@ main{gap:12px;padding:12px;background:transparent}
 .plan .pr{font-size:22px;font-weight:800;color:var(--gold2)}
 #modal .box{position:relative}
 </style>
-<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/pwa/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="كودلي"><meta name="apple-mobile-web-app-status-bar-style" content="black"></head>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="pwa/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="كودلي"><meta name="apple-mobile-web-app-status-bar-style" content="black"></head>
 <body>
 <header role="banner">
   <a href="https://portfolio-alpha-ivory-45.vercel.app" aria-label="بورتفوليو المطوّر بيشوي حسني" title="بورتفوليو بيشوي حسني" style="width:auto;height:auto;min-width:0;border-radius:0;box-shadow:none;line-height:0;display:inline-flex;align-items:center"><picture><source media="(max-width:640px)" srcset="/logo/mark-gold.svg"><img src="/logo/signature-header-gold.svg" alt="Beshoy Hosny — Full Stack Developer" style="height:32px;width:auto;display:block;max-width:100%"></picture></a>
@@ -410,16 +418,33 @@ function runWeb(kind){
 /* ---------- Python (Pyodide) ---------- */
 let pyP=null;
 function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('تعذر تحميل '+src));document.head.appendChild(s)})}
+const PY_FILES={'pyodide.asm.js':1229099,'pyodide.asm.wasm':10088051,'python_stdlib.zip':2341872,'pyodide-lock.json':106335};
+async function warmPy(){
+  const base=new URL('vendor/pyodide/',location.href).href;
+  const total=Object.values(PY_FILES).reduce((a,b)=>a+b,0);
+  let got=0;
+  const bar=()=>{const pct=Math.min(100,Math.round(got/total*100));$('status').textContent='بحمّل Python مرة واحدة بس — '+(got/1048576).toFixed(1)+' من '+(total/1048576).toFixed(1)+' ميجا ('+pct+'%)'};
+  bar();
+  for(const f in PY_FILES){
+    const r=await fetch(base+f);
+    if(!r.ok)throw new Error('تعذر تحميل '+f);
+    if(!r.body){got+=PY_FILES[f];bar();continue}
+    const rd=r.body.getReader();
+    for(;;){const d=await rd.read();if(d.done)break;got+=d.value.length;bar()}
+  }
+}
 function getPy(){
   if(!pyP)pyP=(async()=>{
-    await loadScript('https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js');
-    return await loadPyodide();
+    const base=new URL('vendor/pyodide/',location.href).href;
+    await warmPy();
+    await loadScript(base+'pyodide.js');
+    return await loadPyodide({indexURL:base});
   })();
   return pyP;
 }
 async function runPy(){
   $('status').textContent='بحمّل Python لأول مرة...';
-  let py;try{py=await getPy()}catch(e){pyP=null;$('out').innerHTML='<span class="e">محتاج نت عشان تحمّل Python أول مرة.</span>';return}
+  let py;try{py=await getPy()}catch(e){pyP=null;$('out').innerHTML='<span class="e">مش قادر أحمّل Python. لو النت مقطوع، افتح الموقع مرة وهو متصل عشان يتخزن.</span>';return}
   $('status').textContent='بيشتغل...';
   py.setStdout({batched:s=>{$('out').textContent+=s+'\n'}});
   py.setStderr({batched:s=>{$('out').innerHTML+='<span class="e">'+esc(s)+'</span>\n'}});
@@ -442,7 +467,7 @@ async function runPy(){
 let sqlP=null;
 function getSql(){
   if(!sqlP)sqlP=(async()=>{
-    const base='https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/';
+    const base=new URL('vendor/sqljs/',location.href).href;
     await loadScript(base+'sql-wasm.js');
     return await initSqlJs({locateFile:f=>base+f});
   })();
@@ -450,7 +475,7 @@ function getSql(){
 }
 async function runSql(){
   $('status').textContent='بحمّل SQL لأول مرة...';
-  let S;try{S=await getSql()}catch(e){sqlP=null;$('out').innerHTML='<span class="e">محتاج نت عشان تحمّل SQL أول مرة.</span>';return}
+  let S;try{S=await getSql()}catch(e){sqlP=null;$('out').innerHTML='<span class="e">مش قادر أحمّل SQL. لو النت مقطوع، افتح الموقع مرة وهو متصل عشان يتخزن.</span>';return}
   $('status').textContent='بيشتغل...';
   const db=new S.Database();
   try{
@@ -701,7 +726,7 @@ let sb=null,user=null,isPremium=false,syncT=null;
 async function initAuth(){
   if(!SUPABASE_URL||!SUPABASE_ANON_KEY)return;
   try{
-    await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2');
+    await loadScript(new URL('vendor/supabase.js',location.href).href);
     sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
     const {data}=await sb.auth.getSession();
     await onSession(data.session);
@@ -812,5 +837,5 @@ stats();load();initAuth();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){/* اختياري: ممكن تضيف service worker بعدين */}
 </script>
 <footer class="dev"><span>Developer <b style="color:var(--txt)">Beshoy Hosny</b></span><span>Mobile <a href="tel:+201551454381">01551454381</a></span><span>Email <a href="mailto:beshoyhosny83@gmail.com">beshoyhosny83@gmail.com</a></span></footer>
-<script>/* PWA installability: registers a pass-through service worker */if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}</script></body>
+<script>/* PWA installability: registers a pass-through service worker */if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script></body>
 </html>
