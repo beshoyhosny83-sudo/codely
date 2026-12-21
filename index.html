@@ -455,10 +455,9 @@ async function warmPy(){
       for(;;){const d=await rd.read();if(d.done)break;got+=d.value.length;bar()}
     }catch(e){/* التحميل المسبق مش شرط: loadPyodide هيحمّل اللي ناقص */}
   }
-  try{
-    const sw=navigator.serviceWorker&&navigator.serviceWorker.controller;
-    if(sw)sw.postMessage({type:'cache',urls:Object.keys(PY_FILES).map(f=>base+f)});
-  }catch(e){}
+  /* the service worker stores every one of those responses as it fetches them,
+     so there is nothing to post here; asking it to store them again raced with
+     the real load and could hand Pyodide a half-written zip */
 }
 function getPy(){
   if(!pyP)pyP=(async()=>{
@@ -471,7 +470,10 @@ function getPy(){
 }
 async function runPy(){
   $('status').textContent='بحمّل Python لأول مرة...';
-  let py;try{py=await getPy()}catch(e){pyP=null;$('out').innerHTML='<span class="e">مش قادر أحمّل Python. لو النت مقطوع، افتح الموقع مرة وهو متصل عشان يتخزن.</span>';return}
+  let py;
+  for(let attempt=1;attempt<=2&&!py;attempt++){
+    try{py=await getPy()}catch(e){pyP=null;if(attempt===2){$('out').innerHTML='<span class="e">مش قادر أحمّل Python. لو النت مقطوع، افتح الموقع مرة وهو متصل عشان يتخزن.</span>';return}}
+  }
   $('status').textContent='بيشتغل...';
   py.setStdout({batched:s=>{$('out').textContent+=s+'\n'}});
   py.setStderr({batched:s=>{$('out').innerHTML+='<span class="e">'+esc(s)+'</span>\n'}});

@@ -1,5 +1,6 @@
 /* Codely service worker: real offline for the app shell, the fonts and any runtime the learner has used. */
-const V = 'codely-v6';
+const V = 'codely-v7';
+const putting = new Set();
 const CORE = [
   "./",
   "index.html",
@@ -21,6 +22,16 @@ const CORE = [
   "vendor/fonts/Tajawal-800-arabic.woff2",
   "vendor/fonts/Tajawal-800-latin.woff2"
 ];
+
+async function putFull(c, req, res){
+  try{
+    const buf = await res.clone().arrayBuffer();
+    const h = new Headers(res.headers);
+    h.delete('content-encoding');
+    h.delete('content-length');
+    await c.put(req, new Response(buf, {status: res.status, statusText: res.statusText, headers: h}));
+  }catch(e){}
+}
 
 self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
@@ -56,7 +67,7 @@ self.addEventListener('fetch', (e) => {
       try {
         const fresh = await fetch(req, {cache: 'no-store'});
         const c = await caches.open(V);
-        c.put('index.html', fresh.clone());
+        putFull(c, 'index.html', fresh);
         return fresh;
       } catch (err) {
         const c = await caches.open(V);
@@ -68,13 +79,21 @@ self.addEventListener('fetch', (e) => {
 
   e.respondWith((async () => {
     const c = await caches.open(V);
-    const hit = await c.match(req);
-    if (hit) return hit;
+    /* never serve an entry that is still being written: a half-stored 10 MB runtime
+       is what breaks the Python load */
+    if (!putting.has(req.url)) {
+      const hit = await c.match(req);
+      if (hit) return hit;
+    }
     try {
       const res = await fetch(req);
-      if (res && res.ok) c.put(req, res.clone());
+      if (res && res.ok) {
+        putting.add(req.url);
+        putFull(c, req, res).finally(() => putting.delete(req.url));
+      }
       return res;
     } catch (err) {
+      const hit = await c.match(req);
       return hit || Response.error();
     }
   })());
