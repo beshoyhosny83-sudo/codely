@@ -39,13 +39,7 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('message', (e) => {
   const d = e.data || {};
   if (d.type === 'cache' && Array.isArray(d.urls)) {
-    e.waitUntil((async () => {
-      try {
-        const c = await caches.open(V);
-        await c.addAll(d.urls);
-      } catch (err) {}
-      if (e.ports && e.ports[0]) e.ports[0].postMessage('ok');
-    })());
+    e.waitUntil(caches.open(V).then((c) => c.addAll(d.urls)).catch(() => {}));
   }
 });
 
