@@ -47,8 +47,8 @@ Full user-facing notes: [PATCH-NOTES.md](PATCH-NOTES.md). The short version:
 | First Python run | 12.5 MB from a CDN, no progress shown | served from the site, with megabytes and percent |
 | Third-party requests | three CDNs plus Google Fonts | none |
 | Offline | installed, then nothing | the languages you opened keep working with no network |
-| Premium | request row, manual database edit, no signal in the page | self-unlocking activation, one-tap approval page, judge demo code |
-| Classes | none | teacher code, student join, real progress per student |
+| Premium | request row, manual database edit, no signal in the page | self-unlocking activation, one-tap approval page (both need one database setup), judge demo code |
+| Classes | none | teacher code, student join, real progress per student (built, not yet tested with real accounts) |
 
 ## How it runs
 

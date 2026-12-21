@@ -42,6 +42,7 @@ Starting point: the site as it was live on 29 November 2026.
 ## What is still open
 
 - The database setup (`sql/setup.sql`) has to be run once by the owner before class mode and one-tap approval work. Until then the pages say so plainly instead of failing.
+- Class mode and the one-tap approval page have **not** been tested end to end with real accounts, because that setup has not been run. They are written, they are in the repository, and they are not claimed as working. The demo code is separate and works today.
 - The SQL track has no `JOIN` exercises yet; they are the next twelve.
 - The league table still shows virtual rivals, labelled as such. A real leaderboard needs the class data first.
 - Python is loaded lazily on the first Python exercise. A learner who never opens Python never pays for it, but the first Python exercise still downloads about 13 MB once.
