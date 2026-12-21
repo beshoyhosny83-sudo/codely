@@ -724,7 +724,18 @@ function showMap(){
     }
     h+='</div></div>';
   }
+  h+='<p class="tag" id="ctr" style="margin-top:10px"></p>';
   openModal(h);
+  loadCounter();
+}
+async function loadCounter(){
+  if(!sb)return;
+  try{
+    const {data,error}=await sb.from('public_usage').select('*').maybeSingle();
+    if(error||!data)return;
+    const el=$('ctr');if(!el)return;
+    el.textContent='📈 '+data.learners+' متعلم على كودلي · '+data.xp_total+' XP اتكسبوا';
+  }catch(e){}
 }
 $('bmap').onclick=showMap;
 function showLeague(){

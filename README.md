@@ -35,10 +35,25 @@ So a judge can compare it with what changes during the event week:
 - A web app manifest and an installable PWA, but the service worker is a pass-through, so installing gives no offline use. Python downloads 12.5 MB from a CDN on its first run.
 - 53 indexable pages (home, four tracks, one per exercise) in a sitemap, all returning 200, verified in Google Search Console.
 
+## What changed during the event week
+
+Full user-facing notes: [PATCH-NOTES.md](PATCH-NOTES.md). The short version:
+
+| | At the starting point | Now |
+| --- | --- | --- |
+| Exercises | 48 | 96, every one with a lesson |
+| Lessons | none | 96 (idea, worked example, common mistake) |
+| Tracks | four, unlocked one after another | four independent paths |
+| First Python run | 12.5 MB from a CDN, no progress shown | served from the site, with megabytes and percent |
+| Third-party requests | three CDNs plus Google Fonts | none |
+| Offline | installed, then nothing | the languages you opened keep working with no network |
+| Premium | request row, manual database edit, no signal in the page | self-unlocking activation, one-tap approval page, judge demo code |
+| Classes | none | teacher code, student join, real progress per student |
+
 ## How it runs
 
 Open `index.html` through any static server, or deploy the folder to Vercel, Netlify or GitHub Pages. No build step. Python and SQL load their runtimes from a CDN on first use; the account features use Supabase and are optional.
 
 ## AI disclosure
 
-Built with an AI coding assistant (Instinct) working from my direction: it wrote the code, the lesson text and the exercises, and I reviewed, tested and deployed it. No other AI tools were used.
+Built with an AI coding assistant (Instinct) working from my direction: it wrote the code, the lesson text and the exercises, and I reviewed, tested and deployed it. The event-week work in this repository was built the same way, with the assistant writing and testing and me deciding what to build and checking the result on my phone. No other AI tools were used.
