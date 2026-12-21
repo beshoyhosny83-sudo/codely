@@ -1,5 +1,5 @@
 /* Codely service worker: real offline for the app shell, the fonts and any runtime the learner has used. */
-const V = 'codely-v3';
+const V = 'codely-v4';
 const CORE = [
   "./",
   "index.html",
