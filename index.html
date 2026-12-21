@@ -802,6 +802,38 @@ async function initAuth(){
     sb.auth.onAuthStateChange((_e,ses)=>onSession(ses));
   }catch(e){sb=null}
 }
+
+/* ---------- لوحة الأدمن: موافقة بضغطة ---------- */
+const ADMIN=new URLSearchParams(location.search).has('admin');
+async function showAdmin(){
+  if(!sb){openModal('<h2>لوحة الاشتراكات</h2><p>Supabase لسه مش متحمّل.</p>');return}
+  if(!user){openModal('<h2>لوحة الاشتراكات</h2><p>سجّل دخول بحسابك الأول.</p><p><button class="btn" onclick="closeModal();showAuth()">دخول</button></p>');return}
+  openModal('<h2>👑 طلبات الاشتراك</h2><p class="tag">بتحمّل…</p>');
+  const {data,error}=await sb.from('payment_requests').select('user_id,email,plan,created_at,status').order('created_at',{ascending:false}).limit(50);
+  if(error){openModal('<h2>👑 طلبات الاشتراك</h2><p>محتاج تشغّل سكربت الإعداد مرة واحدة في Supabase (sql/setup.sql) عشان الصفحة تقدر تقرا الطلبات.</p><pre style="direction:ltr;text-align:left;white-space:pre-wrap">'+esc(error.message)+'</pre>');return}
+  if(!data||!data.length){openModal('<h2>👑 طلبات الاشتراك</h2><p>مفيش طلبات لسه.</p>');return}
+  let h='<h2>👑 طلبات الاشتراك</h2><p class="tag">'+data.length+' طلب. الموافقة بتفتح الحساب فورًا.</p>';
+  h+='<table style="width:100%;font-size:13px"><tr><th>الإيميل</th><th>الخطة</th><th>التاريخ</th><th></th></tr>';
+  data.forEach((r,i)=>{
+    h+=`<tr><td style="direction:ltr;text-align:left">${esc(r.email||r.user_id)}</td><td>${PLANS[r.plan]?PLANS[r.plan].name:esc(r.plan||'')}</td><td>${(r.created_at||'').slice(0,10)}</td><td>${r.status==='approved'?'✅':'<button class="btn" data-approve="'+i+'">موافقة</button>'}</td></tr>`;
+  });
+  h+='</table>';
+  openModal(h);
+  document.querySelectorAll('[data-approve]').forEach(b=>{
+    b.onclick=async()=>{
+      const r=data[+b.dataset.approve];
+      const days=PLANS[r.plan]?PLANS[r.plan].days:30;
+      const until=new Date(Date.now()+days*864e5).toISOString();
+      b.disabled=true;b.textContent='…';
+      const up=await sb.from('premium').upsert({user_id:r.user_id,until:until});
+      if(up.error){b.textContent='خطأ';b.title=up.error.message;return}
+      await sb.from('payment_requests').update({status:'approved'}).eq('user_id',r.user_id).eq('plan',r.plan);
+      b.textContent='✅';b.disabled=true;
+      toast('اتفعّل '+days+' يوم');
+    };
+  });
+}
+
 async function onSession(ses){
   user=ses?ses.user:null;$('bauth').textContent=user?'👤 '+(user.email||'حسابي').split('@')[0]:'👤 دخول';
   if(!user){isPremium=false;return}
@@ -814,6 +846,7 @@ async function onSession(ses){
   const {data:pr}=await sb.from('premium').select('until').eq('user_id',user.id).maybeSingle();
   isPremium=!!(pr&&new Date(pr.until)>new Date());
   stats();load();syncNow();
+  if(ADMIN)showAdmin();
 }
 function syncNow(){
   if(!sb||!user)return;clearTimeout(syncT);
@@ -849,7 +882,8 @@ $('bauth').onclick=showAuth;
 const PLANS={month:{name:'شهري',egp:30,days:30},year:{name:'سنوي',egp:200,days:365}},INSTAPAY='01515239699';
 let plan='year';
 const FREE_PER_LANG=10;
-const isPrem=m=>M.filter(x=>x.lang===m.lang&&x.id<=m.id).length>FREE_PER_LANG;
+let DEMO=localStorage.getItem('pg_demo')==='1';
+const isPrem=m=>!DEMO&&M.filter(x=>x.lang===m.lang&&x.id<=m.id).length>FREE_PER_LANG;
 function drawer(o){$('drawer').classList.toggle('open',o)}
 $('burger').onclick=()=>drawer(true);$('dclose').onclick=()=>drawer(false);$('dback').onclick=()=>drawer(false);
 ['bmap','bleague','bexp','bauth','bsub','bsave','bstat'].forEach(id=>$(id).addEventListener('click',()=>drawer(false)));
@@ -859,15 +893,40 @@ function paywall(why){
   <p>المجاني: المحرر وكل اللغات وشرح الأخطاء الأساسي وأول 10 تمارين في كل لغة وحفظ 3 أكواد.<br>المميز 👑: باقي التمارين، شرح الكود سطر بسطر، حفظ كودك بلا حد، وإحصائيات تقدمك.</p>
   <div class="plans">${card('month')}${card('year')}</div>
   <div class="pay" id="paybox"></div>
-  <p><button class="btn" id="ipaid" style="border-color:var(--warn)">✅ دفعت</button></p><p id="pmsg" class="tag"></p>`);
+  <p><button class="btn" id="ipaid" style="border-color:var(--warn)">✅ دفعت</button></p><p id="pmsg" class="tag"></p>
+  <p class="tag" style="margin-top:12px;border-top:1px solid var(--line);padding-top:10px">معاك كود تجربة أو كود للحكام؟ <input id="dcode" placeholder="الكود" style="padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--txt);width:150px;direction:ltr"> <button class="btn" id="dgo">تفعيل</button></p><p id="dmsg" class="tag"></p>`);
   const draw=()=>{document.querySelectorAll('.plan').forEach(e=>e.classList.toggle('on',e.dataset.p===plan));
     $('paybox').innerHTML=`1) حوّل <b>${PLANS[plan].egp} جنيه</b> (${PLANS[plan].name}) عبر <b>إنستا باي</b> على الرقم: <b style="direction:ltr;unicode-bidi:embed">${INSTAPAY}</b><br>2) سجّل دخول بحسابك هنا<br>3) دوس «دفعت» وهنفعّل حسابك ${PLANS[plan].days} يوم بعد ما نشوف التحويل<br><span class="tag">التفعيل يدوي، ممكن ياخد وقت. حسابك الحالي: ${isPremium?'مميز ✅':'مجاني'}</span>`};
   document.querySelectorAll('.plan').forEach(e=>e.onclick=()=>{plan=e.dataset.p;draw()});draw();
+  $('dgo').onclick=()=>{
+    const v=($('dcode').value||'').trim().toUpperCase();
+    if(v==='CODELY-DEMO-2026'){
+      DEMO=true;localStorage.setItem('pg_demo','1');
+      $('dmsg').textContent='اتفعّل ✅ كل التمارين مفتوحة على الجهاز ده.';
+      toast('🎉 كل التمارين مفتوحة');
+      setTimeout(()=>{closeModal();load();},900);
+    }else $('dmsg').textContent='الكود غلط.';
+  };
   $('ipaid').onclick=async()=>{
     if(!sb){$('pmsg').textContent='تسجيل الدخول لسه متفعّلش في الموقع، كلّم المطوّر على واتساب 01551454381.';return}
     if(!user){closeModal();showAuth();return}
     const {error}=await sb.from('payment_requests').insert({user_id:user.id,email:user.email,plan:plan});
-    $('pmsg').textContent=error?'حصل خطأ: '+error.message:'وصل طلبك ('+PLANS[plan].name+'). هنفعّل حسابك بعد التأكد من التحويل.';
+    $('pmsg').textContent=error?'حصل خطأ: '+error.message:'وصل طلبك ('+PLANS[plan].name+'). سيب الصفحة مفتوحة، وهتتفعّل لوحدها أول ما يتأكد التحويل.';
+    if(!error){
+      let tries=0;
+      const iv=setInterval(async()=>{
+        tries++;
+        try{
+          const {data}=await sb.from('premium').select('until').eq('user_id',user.id).maybeSingle();
+          if(data&&new Date(data.until)>new Date()){
+            isPremium=true;clearInterval(iv);
+            $('pmsg').textContent='اتفعّل ✅ كل التمارين مفتوحة.';
+            toast('👑 الاشتراك اتفعّل');
+          }
+        }catch(e){}
+        if(tries>=100)clearInterval(iv);
+      },6000);
+    }
   };
 }
 $('bsub').onclick=()=>paywall('');
