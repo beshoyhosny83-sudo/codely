@@ -1,5 +1,5 @@
 /* Codely service worker: real offline for the app shell, the fonts and any runtime the learner has used. */
-const V = 'codely-v5';
+const V = 'codely-v6';
 const CORE = [
   "./",
   "index.html",
@@ -34,6 +34,13 @@ self.addEventListener('activate', (e) => {
     await Promise.all(keys.filter((k) => k !== V).map((k) => caches.delete(k)));
     await self.clients.claim();
   })());
+});
+
+self.addEventListener('message', (e) => {
+  const d = e.data || {};
+  if (d.type === 'cache' && Array.isArray(d.urls)) {
+    e.waitUntil(caches.open(V).then((c) => c.addAll(d.urls)).catch(() => {}));
+  }
 });
 
 self.addEventListener('fetch', (e) => {

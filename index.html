@@ -430,6 +430,7 @@ function loadScript(src){return new Promise((ok,no)=>{const s=document.createEle
 const PY_FILES={'pyodide.asm.js':1229099,'pyodide.asm.wasm':10088051,'python_stdlib.zip':2341872,'pyodide-lock.json':106335};
 async function warmPy(){
   const base=new URL('vendor/pyodide/',location.href).href;
+  if('serviceWorker' in navigator){try{await navigator.serviceWorker.ready}catch(e){}}
   const total=Object.values(PY_FILES).reduce((a,b)=>a+b,0);
   let got=0;
   const bar=()=>{const pct=Math.min(100,Math.round(got/total*100));$('status').textContent='بحمّل Python مرة واحدة بس — '+(got/1048576).toFixed(1)+' من '+(total/1048576).toFixed(1)+' ميجا ('+pct+'%)'};
@@ -441,6 +442,10 @@ async function warmPy(){
     const rd=r.body.getReader();
     for(;;){const d=await rd.read();if(d.done)break;got+=d.value.length;bar()}
   }
+  try{
+    const sw=navigator.serviceWorker&&navigator.serviceWorker.controller;
+    if(sw)sw.postMessage({type:'cache',urls:Object.keys(PY_FILES).map(f=>base+f)});
+  }catch(e){}
 }
 function getPy(){
   if(!pyP)pyP=(async()=>{
